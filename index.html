@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <title>Rekap Orientasi</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+/* ===== DESIGN TOKENS (LIGHT & DARK) ===== */
+:root, [data-bs-theme="light"] {
+  --bg: #f3f6fb;
+  --bg-accent: radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 36%),
+               radial-gradient(circle at 88% 4%, rgba(13, 148, 136, 0.07), transparent 32%);
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-input: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.1);
+  --teal: #0d9488;
+  --teal-soft: rgba(13, 148, 136, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.1);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.12);
+  --sidebar-w: 268px;
+  --sidebar-w-mini: 78px;
+  --topbar-h: 68px;
+  --bottom-nav-h: 66px;
+}
+
+[data-bs-theme="dark"] {
+  --bg: #070b14;
+  --bg-accent: radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.13), transparent 38%),
+               radial-gradient(circle at 88% 4%, rgba(20, 184, 166, 0.1), transparent 34%);
+  --surface: #111827;
+  --surface-soft: #172033;
+  --surface-glass: rgba(17, 24, 39, 0.84);
+  --surface-input: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.25);
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.15);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.15);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.15);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  background-image: var(--bg-accent);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Top Progress Bar */
+#topProgress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--teal));
+  z-index: 3000;
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.25s ease;
+}
+#topProgress.active { opacity: 1; width: 78%; }
+#topProgress.done { width: 100%; opacity: 0; }
+
+/* ===== APP SHELL ===== */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface-glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 1040;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 16px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+  min-height: 58px;
+}
+.brand-logo {
+  width: 40px; height: 40px;
+  min-width: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--primary), var(--teal));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+.brand-text {
+  min-width: 0;
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+.brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.nav-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 10px 12px 6px;
+  white-space: nowrap;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.side-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+.side-link i {
+  font-size: 18px;
+  min-width: 24px;
+  text-align: center;
+  line-height: 1;
+}
+.side-link:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.side-link.active {
+  background: linear-gradient(135deg, var(--primary), #1e40af);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+[data-bs-theme="dark"] .side-link.active {
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+}
+.side-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.side-link.active .side-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.role-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.role-dot {
+  width: 9px; height: 9px;
+  min-width: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-soft);
+}
+.role-dot.admin {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Collapsed Sidebar (Desktop) */
+body.sidebar-mini .sidebar {
+  width: var(--sidebar-w-mini);
+  padding: 16px 10px;
+}
+body.sidebar-mini .brand-text,
+body.sidebar-mini .nav-section-label,
+body.sidebar-mini .side-label,
+body.sidebar-mini .side-badge,
+body.sidebar-mini .role-text {
+  display: none;
+}
+body.sidebar-mini .sidebar-brand,
+body.sidebar-mini .side-link,
+body.sidebar-mini .role-chip {
+  justify-content: center;
+  padding-inline: 0;
+}
+body.sidebar-mini .main-wrapper {
+  margin-left: var(--sidebar-w-mini);
+}
+
+/* Sidebar Overlay (Mobile) */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1035;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.sidebar-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-h);
+  z-index: 1020;
+  background: var(--surface-glass);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.topbar-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-grid;
+  place-items: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-pill.ready {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+/* ===== CONTENT AREA ===== */
+.content-area {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 22px 48px;
+  flex: 1;
+}
+
+.view-panel {
+  animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CARDS & SURFACES ===== */
+.card-x {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card-x:hover {
+  box-shadow: var(--shadow-md);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.card-title-x {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16.5px;
+  font-weight: 700;
+  margin: 0;
+}
+.step-num {
+  width: 28px; height: 28px;
+  min-width: 28px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--teal));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Hero Strip */
+.hero-banner {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 14px 32px rgba(29, 78, 216, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-banner h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+.hero-banner p {
+  font-size: 13.5px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* KPI Cards */
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.kpi-icon {
+  width: 48px; height: 48px;
+  min-width: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.kpi-icon.blue { background: var(--primary-soft); color: var(--primary); }
+.kpi-icon.teal { background: var(--teal-soft); color: var(--teal); }
+.kpi-icon.amber { background: var(--warning-soft); color: var(--warning); }
+.kpi-icon.rose { background: var(--danger-soft); color: var(--danger); }
+.kpi-val {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.kpi-lbl {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* ===== FORMS ===== */
+.form-label-x {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: block;
+}
+.form-control, .form-select {
+  background-color: var(--surface-input);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text);
+  min-height: 45px;
+  font-size: 14.5px;
+  padding: 9px 14px;
+  transition: all 0.18s ease;
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--surface);
+  border-color: var(--primary);
+  color: var(--text);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+textarea.form-control { min-height: 82px; }
+
+/* Buttons */
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 9px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+}
+.btn-sm {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #1d4ed8);
+  border: 0;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+}
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  color: #fff;
+}
+.btn-soft {
+  background: var(--primary-soft);
+  border: 1px solid transparent;
+  color: var(--primary);
+}
+.btn-soft:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-soft-danger {
+  background: var(--danger-soft);
+  border: 0;
+  color: var(--danger);
+}
+.btn-soft-danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-soft-teal {
+  background: var(--teal-soft);
+  border: 0;
+  color: var(--teal);
+}
+.btn-soft-teal:hover {
+  background: var(--teal);
+  color: #fff;
+}
+
+/* Badges */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chip-blue { background: var(--primary-soft); color: var(--primary); }
+.chip-teal { background: var(--teal-soft); color: var(--teal); }
+.chip-amber { background: var(--warning-soft); color: var(--warning); }
+.chip-rose { background: var(--danger-soft); color: var(--danger); }
+
+/* ===== CHECKLIST ANGGOTA ===== */
+.member-list {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 6px;
+  background: var(--surface-soft);
+}
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+.member-item:last-child { border-bottom: 0; }
+.member-item:hover { background: var(--primary-soft); }
+.member-item.done { opacity: 0.72; }
+.member-item .form-check-input {
+  width: 20px; height: 20px;
+  margin: 0;
+  float: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.member-empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+/* ===== PHOTO UPLOAD TILES ===== */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.photo-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-soft) center/cover no-repeat;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.photo-tile:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+.photo-tile input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.photo-placeholder i {
+  font-size: 24px;
+  color: var(--primary);
+}
+.photo-tile.isi {
+  border-style: solid;
+  border-color: var(--teal);
+}
+.photo-tile.isi .photo-placeholder {
+  opacity: 0;
+}
+.photo-clear {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  display: none;
+  place-items: center;
+  font-size: 13px;
+  z-index: 3;
+  cursor: pointer;
+}
+.photo-tile.isi .photo-clear { display: grid; }
+
+/* Sticky Submit Bar */
+.submit-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 100;
+  background: var(--surface-glass);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-lg);
+  margin-top: 8px;
+}
+
+/* ===== ACCORDION / RIWAYAT CARDS ===== */
+.acc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+.acc-card[open] {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+.acc-card summary {
+  list-style: none;
+  padding: 15px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.acc-card summary::-webkit-details-marker { display: none; }
+.acc-card summary:hover { background: var(--surface-soft); }
+.acc-body {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+.empty-state i {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.45;
+}
+
+/* ===== TABLES ===== */
+.table-rekap {
+  min-width: 740px;
+  font-size: 13.5px;
+  border-color: var(--border);
+}
+.table-rekap thead th {
+  background: #f59e0b;
+  color: #111827;
+  font-weight: 800;
+  text-align: center;
+  vertical-align: middle;
+  border-color: rgba(15, 23, 42, 0.18);
+  padding: 11px 10px;
+}
+.table-rekap td {
+  border-color: var(--border-strong);
+  vertical-align: middle;
+  color: var(--text);
+}
+.table-rekap input {
+  min-width: 120px;
+  min-height: 38px;
+  font-size: 13.5px;
+}
+
+/* ===== LOGIN CARD ===== */
+.login-shell {
+  max-width: 430px;
+  margin: 40px auto;
+  text-align: center;
+}
+.login-icon {
+  width: 64px; height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--teal));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  margin: 0 auto 16px;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+}
+
+/* ===== TOAST ===== */
+.toast-wrap {
+  position: fixed;
+  top: 78px; right: 20px;
+  z-index: 2500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 32px));
+}
+.toast-x {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 12px 15px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  animation: slideInRight 0.25s ease;
+}
+.toast-x.success { border-left-color: var(--teal); }
+.toast-x.warning { border-left-color: var(--warning); }
+.toast-x.danger { border-left-color: var(--danger); }
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== MODAL ===== */
+.modal-content {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+}
+.modal-header, .modal-footer {
+  border-color: var(--border);
+}
+
+/* ===== LOADING OVERLAY ===== */
+#loadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.42);
+  backdrop-filter: blur(4px);
+  z-index: 2600;
+  display: none;
+  place-items: center;
+}
+#loadingOverlay.on { display: grid; }
+.loading-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 30px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 85vw;
+}
+
+/* ===== MOBILE BOTTOM NAV ===== */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: var(--bottom-nav-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface-glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--border);
+  z-index: 1030;
+  justify-content: space-around;
+  align-items: center;
+}
+.mob-tab {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+.mob-tab i { font-size: 20px; line-height: 1; }
+.mob-tab.active { color: var(--primary); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 280px !important;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  .main-wrapper, body.sidebar-mini .main-wrapper {
+    margin-left: 0 !important;
+  }
+  .mobile-bottom-nav { display: flex; }
+  .content-area {
+    padding: 16px 14px calc(var(--bottom-nav-h) + 28px);
+  }
+  .topbar { padding: 0 14px; height: 62px; }
+  .submit-bar {
+    bottom: calc(var(--bottom-nav-h) + 10px);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .status-pill .status-text { display: none; }
+  .photo-grid { gap: 8px; }
+}
+
+@media (max-width: 575.98px) {
+  .card-x { padding: 16px; border-radius: 16px; }
+  .hero-banner { padding: 18px; border-radius: 18px; }
+  .hero-banner h2 { font-size: 17.5px; }
+  .kpi-val { font-size: 22px; }
+  .photo-grid { grid-template-columns: repeat(3, 1fr); }
+  .photo-placeholder { font-size: 11px; }
+  .modal-dialog-sheet {
+    align-items: flex-end;
+    min-height: 100%;
+    margin: 0;
+  }
+  .modal-dialog-sheet .modal-content {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+.d-none-soft { display: none !important; }
+
+.table-rekap tfoot td {
+  background: #ffff00;
+  color: #111827;
+  font-weight: 800;
+  border-color: rgba(15, 23, 42, 0.25);
+  padding: 10px 12px;
+}
+.table-rekap .inst-nama {
+  font-weight: 800;
+  display: block;
+}
+.pemateri-no {
+  display: inline-block;
+  min-width: 22px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.honor-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--surface-input);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0 10px;
+  min-height: 38px;
+  transition: all 0.18s ease;
+}
+.honor-input-wrap:focus-within {
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.honor-prefix {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-right: 6px;
+  user-select: none;
+}
+.honor-input-wrap input {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 0 !important;
+  min-height: 36px !important;
+  min-width: 105px !important;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+}
+
+/* ===== FOLDER DOKUMENTASI KEGIATAN ===== */
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.folder-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  text-align: left;
+  width: 100%;
+  color: var(--text);
+}
+.folder-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+.folder-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.folder-ico {
+  width: 48px; height: 48px;
+  min-width: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.folder-ico.ada {
+  background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+  color: var(--primary);
+}
+.folder-ico.kosong {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.folder-title {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.folder-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.dok-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.dok-thumb-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dok-thumb-card:hover {
+  transform: scale(1.015);
+  box-shadow: var(--shadow-md);
+}
+.dok-thumb-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dok-thumb-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 6px 10px;
+  background: linear-gradient(transparent, rgba(2, 6, 23, 0.72));
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.dok-thumb-card:hover .dok-thumb-overlay {
+  opacity: 1;
+}
+.dok-thumb-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+@media (max-width: 767.98px) {
+  .dok-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 479.98px) {
+  .dok-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div id="topProgress"></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="tutupSidebar()"></div>
+
+<div class="app-shell">
+  <!-- ===== SIDEBAR REAKTIF ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi Utama">
+    <div class="sidebar-brand">
+      <div class="brand-logo"><i class="bi bi-hospital"></i></div>
+      <div class="brand-text">
+        <div class="brand-name" id="brandNama">SiPokja</div>
+        <div class="brand-sub" id="brandSub">Absensi &amp; Dokumentasi</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <!-- Menu Penginput -->
+      <div id="penginputNavGroup">
+        <div class="nav-section-label">Penginput</div>
+        <button class="side-link active" data-view="input" onclick="bukaView('input')" title="Input Absensi">
+          <i class="bi bi-clipboard2-check"></i>
+          <span class="side-label">Input Absensi</span>
+        </button>
+        <button class="side-link" data-view="riwayat" onclick="bukaView('riwayat')" title="Riwayat Input Kegiatan">
+          <i class="bi bi-clock-history"></i>
+          <span class="side-label">Riwayat Kegiatan</span>
+          <span class="side-badge d-none" id="badgeRiwayat">0</span>
+        </button>
+      </div>
+
+      <!-- Menu Admin -->
+      <div class="nav-section-label mt-3">Administrator</div>
+      <button class="side-link" id="navAdminLogin" data-view="admin-login" onclick="bukaView('admin-login')" title="Masuk Admin">
+        <i class="bi bi-shield-lock"></i>
+        <span class="side-label">Panel Admin</span>
+      </button>
+
+      <div id="adminNavGroup" class="d-none">
+        <button class="side-link" data-view="admin-ringkasan" onclick="bukaView('admin-ringkasan')" title="Dashboard &amp; Ringkasan">
+          <i class="bi bi-grid-1x2"></i>
+          <span class="side-label">Dashboard</span>
+        </button>
+        <button class="side-link" data-view="admin-kegiatan" onclick="bukaView('admin-kegiatan')" title="Kegiatan &amp; Rekap">
+          <i class="bi bi-calendar-event"></i>
+          <span class="side-label">Kegiatan &amp; Rekap</span>
+          <span class="side-badge d-none" id="badgeBelumDok">0</span>
+        </button>
+        <button class="side-link" data-view="admin-dokumentasi" onclick="bukaView('admin-dokumentasi')" title="Dokumentasi Kegiatan">
+          <i class="bi bi-folder2-open"></i>
+          <span class="side-label">Dokumentasi</span>
+          <span class="side-badge d-none" id="badgeJmlFoto" style="background:var(--teal-soft);color:var(--teal)">0</span>
+        </button>
+        <button class="side-link" data-view="admin-anggota" onclick="bukaView('admin-anggota')" title="Pokja &amp; Anggota">
+          <i class="bi bi-people"></i>
+          <span class="side-label">Pokja &amp; Anggota</span>
+        </button>
+        <button class="side-link" data-view="admin-honor" onclick="bukaView('admin-honor')" title="Rekap Honor Pemateri">
+          <i class="bi bi-cash-stack"></i>
+          <span class="side-label">Rekap Honor</span>
+        </button>
+        <button class="side-link" data-view="admin-atur" onclick="bukaView('admin-atur')" title="Pengaturan Lengkap">
+          <i class="bi bi-sliders"></i>
+          <span class="side-label">Pengaturan</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="role-chip">
+        <span class="role-dot" id="roleDot"></span>
+        <div class="role-text text-truncate">
+          <div class="fw-bold" id="roleTitle" style="font-size:12.5px">Mode Penginput</div>
+          <div style="font-size:11px;color:var(--text-muted)" id="roleSub">Akses Publik</div>
+        </div>
+      </div>
+      <button class="side-link" id="btnLogout" onclick="keluarAdmin()" style="display:none" title="Keluar Admin">
+        <i class="bi bi-box-arrow-left text-danger"></i>
+        <span class="side-label text-danger">Keluar Admin</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <div class="main-wrapper">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="btnToggleSidebar" onclick="toggleSidebar()" aria-label="Buka atau lipat sidebar" title="Toggle Sidebar">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="min-w-0">
+          <div class="topbar-title" id="pageTitle">Input Absensi</div>
+          <div class="topbar-sub" id="pageSub">Formulir kehadiran &amp; dokumentasi kegiatan pokja</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="status-pill ready d-none d-sm-inline-flex" id="syncPill">
+          <i class="bi bi-cloud-check"></i>
+          <span class="status-text" id="syncText">Siap</span>
+        </div>
+        <button class="icon-btn" onclick="segarkanAktif()" aria-label="Muat ulang data" title="Refresh Data">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+        <button class="icon-btn" onclick="toggleTema()" aria-label="Ganti tema terang atau gelap" title="Mode Terang/Gelap">
+          <i class="bi bi-moon-stars" id="temaIcon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content-area">
+      <!-- ===== VIEW 1: PENGINPUT - INPUT ABSENSI ===== -->
+      <section id="view-input" class="view-panel">
+        <div class="hero-banner">
+          <div>
+            <h2 id="heroJudul">Absensi &amp; Dokumentasi Pokja</h2>
+            <p id="heroSub">Pilih tanggal, pokja, dan kegiatan lalu centang nama pemateri yang hadir.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-light btn-sm text-primary" onclick="bukaView('riwayat')">
+              <i class="bi bi-clock-history"></i> Lihat Riwayat
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-xl-7">
+            <!-- Step 1 -->
+            <div class="card-x">
+              <div class="card-head">
+                <h5 class="card-title-x"><span class="step-num">1</span>Pilih Pokja &amp; Kegiatan</h5>
+                <span class="chip chip-blue" id="statusDokChip">Pilih kegiatan</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-sm-5">
+                  <label class="form-label-x" for="tgl">Tanggal Kegiatan</label>
+                  <input type="date" id="tgl" class="form-control" onchange="isiKegiatan()">
+                </div>
+                <div class="col-12 col-sm-7">
+                  <label class="form-label-x" for="pok">Kelompok Kerja (Pokja)</label>
+                  <select id="pok" class="form-select" onchange="isiNama()"></select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-x" for="keg">Nama Kegiatan</label>
+                  <select id="keg" class="form-select" onchange="isiNama()"></select>
+                </div>
+              </div>
+              <div id="info" class="mt-2 small fw-semibold" style="color:var(--primary)"></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="card-x">
+              <div class="card-head flex-wrap">
+                <h5 class="card-title-x"><span class="step-num">2</span>Siapa yang Hadir?</h5>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="chip chip-teal" id="countPilih">0 dipilih</span>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="pilihSemuaNama(true)">Pilih semua</button>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="pilihSemuaNama(false)">Reset</button>
+                </div>
+              </div>
+              <div class="mb-2">
+                <div class="input-group">
+                  <span class="input-group-text border-0" style="background:var(--surface-input);color:var(--text-muted);border-radius:12px 0 0 12px">
+                    <i class="bi bi-search"></i>
+                  </span>
+                  <input type="text" id="cariAnggotaInput" class="form-control" placeholder="Cari nama anggota…" oninput="filterChecklist()" style="border-radius:0 12px 12px 0">
+                </div>
+              </div>
+              <div id="daftar" class="member-list mb-3"></div>
+              <label class="form-label-x" for="baru">Nama belum ada di daftar? Ketik di sini (1 nama per baris)</label>
+              <textarea id="baru" rows="2" class="form-control" placeholder="Contoh:&#10;dr. Andi Pratama, Sp.PD&#10;Ns. Siti Rahma, S.Kep" oninput="updateSummaryBar()"></textarea>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-5">
+            <!-- Step 3 -->
+            <div id="areaFoto" class="card-x">
+              <div class="card-head">
+                <h5 class="card-title-x"><span class="step-num">3</span>Foto Dokumentasi</h5>
+                <span class="chip chip-amber" id="fotoCountChip">0/3 foto</span>
+              </div>
+              <p class="small mb-3" style="color:var(--text-muted)">
+                Unggah tepat <strong>3 foto</strong> kegiatan. Foto akan otomatis dikompres agar cepat tersimpan.
+              </p>
+              <div class="photo-grid">
+                <div class="photo-tile" id="tile0">
+                  <input type="file" class="inFoto" data-idx="0" accept="image/*">
+                  <button type="button" class="photo-clear" onclick="hapusFotoTile(0, event)" aria-label="Hapus foto 1"><i class="bi bi-x"></i></button>
+                  <div class="photo-placeholder"><i class="bi bi-camera"></i><span>Foto 1</span></div>
+                </div>
+                <div class="photo-tile" id="tile1">
+                  <input type="file" class="inFoto" data-idx="1" accept="image/*">
+                  <button type="button" class="photo-clear" onclick="hapusFotoTile(1, event)" aria-label="Hapus foto 2"><i class="bi bi-x"></i></button>
+                  <div class="photo-placeholder"><i class="bi bi-camera"></i><span>Foto 2</span></div>
+                </div>
+                <div class="photo-tile" id="tile2">
+                  <input type="file" class="inFoto" data-idx="2" accept="image/*">
+                  <button type="button" class="photo-clear" onclick="hapusFotoTile(2, event)" aria-label="Hapus foto 3"><i class="bi bi-x"></i></button>
+                  <div class="photo-placeholder"><i class="bi bi-camera"></i><span>Foto 3</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="infoDokSudah" class="card-x d-none">
+              <div class="d-flex align-items-center gap-3">
+                <div class="kpi-icon teal"><i class="bi bi-patch-check-fill"></i></div>
+                <div>
+                  <div class="fw-bold">Dokumentasi sudah lengkap</div>
+                  <div class="small" style="color:var(--text-muted)">Pokja ini sudah mengunggah 3 foto untuk kegiatan terpilih. Anda cukup mencentang nama tambahan.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tips Ringkas -->
+            <div class="card-x" style="background:var(--surface-soft)">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-info-circle-fill fs-5" style="color:var(--primary)"></i>
+                <div class="small" style="color:var(--text-muted)">
+                  <div class="fw-bold mb-1" style="color:var(--text)">Panduan Cepat</div>
+                  Nama yang baru diketik akan otomatis tersimpan ke daftar anggota pokja. Setelah mengirim, cek kembali data Anda di menu <strong>Riwayat Kegiatan</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Submit Bar -->
+        <div class="submit-bar">
+          <div>
+            <div class="fw-bold" style="font-size:14px" id="sumText">0 nama dipilih</div>
+            <div class="small" style="color:var(--text-muted)" id="sumSub">Pilih pokja &amp; kegiatan terlebih dahulu</div>
+          </div>
+          <button class="btn btn-primary px-4" id="btnKirim" onclick="kirim()">
+            <i class="bi bi-send-check"></i> Kirim Absensi
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 2: PENGINPUT - RIWAYAT INPUT KEGIATAN ===== -->
+      <section id="view-riwayat" class="view-panel d-none">
+        <div class="row g-3 mb-3" id="riwayatKpi"></div>
+
+        <div class="card-x">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-5">
+              <label class="form-label-x" for="rwCari">Cari Kegiatan atau Nama Pemateri</label>
+              <input type="text" id="rwCari" class="form-control" placeholder="Ketik kata kunci…" oninput="renderRiwayat()">
+            </div>
+            <div class="col-6 col-md-4">
+              <label class="form-label-x" for="rwPokja">Filter Pokja</label>
+              <select id="rwPokja" class="form-select" onchange="renderRiwayat()"></select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label-x" for="rwTanggal">Filter Tanggal</label>
+              <input type="date" id="rwTanggal" class="form-control" onchange="renderRiwayat()">
+            </div>
+          </div>
+          <div class="d-flex justify-content-end mt-2">
+            <button class="btn btn-soft btn-sm" onclick="resetFilterRiwayat()">
+              <i class="bi bi-x-circle"></i> Reset Filter
+            </button>
+          </div>
+        </div>
+
+        <div id="riwayatList"></div>
+      </section>
+
+      <!-- ===== VIEW 3: ADMIN LOGIN ===== -->
+      <section id="view-admin-login" class="view-panel d-none">
+        <div class="card-x login-shell">
+          <div class="login-icon"><i class="bi bi-shield-lock-fill"></i></div>
+          <h4 class="fw-bold mb-1">Akses Administrator</h4>
+          <p class="small mb-4" style="color:var(--text-muted)">
+            Masukkan sandi admin untuk membuka seluruh data, rekap honor, ekspor Excel/PDF, dan pengaturan sistem.
+          </p>
+          <div class="text-start mb-3">
+            <label class="form-label-x" for="sandi">Sandi Admin</label>
+            <div class="input-group">
+              <input type="password" id="sandi" class="form-control" placeholder="Masukkan sandi…" onkeydown="if(event.key==='Enter')masuk()" style="border-radius:12px 0 0 12px">
+              <button class="btn btn-soft" type="button" onclick="toggleSandi('sandi', this)" style="border-radius:0 12px 12px 0">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button class="btn btn-primary w-100" onclick="masuk()">
+            <i class="bi bi-box-arrow-in-right"></i> Masuk ke Panel Admin
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 4: ADMIN - DASHBOARD RINGKASAN ===== -->
+      <section id="view-admin-ringkasan" class="view-panel d-none">
+        <div class="row g-3 mb-3" id="kpi"></div>
+
+        <div class="card-x" style="border-left:4px solid var(--primary)">
+          <div class="d-flex align-items-start gap-3">
+            <div class="kpi-icon blue" style="width:42px;height:42px;min-width:42px;font-size:19px"><i class="bi bi-stars"></i></div>
+            <div>
+              <div class="fw-bold small text-uppercase" style="letter-spacing:0.05em;color:var(--primary)">Ringkasan Cerdas</div>
+              <div id="ringkas" class="mt-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            <div class="card-x h-100">
+              <div class="card-head">
+                <h5 class="card-title-x"><i class="bi bi-bar-chart-fill" style="color:var(--primary)"></i>Kehadiran per Pokja</h5>
+              </div>
+              <div style="position:relative;height:280px"><canvas id="grafik"></canvas></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="card-x h-100">
+              <div class="card-head">
+                <h5 class="card-title-x"><i class="bi bi-pie-chart-fill" style="color:var(--teal)"></i>Status Dokumentasi</h5>
+              </div>
+              <div style="position:relative;height:220px"><canvas id="grafikDok"></canvas></div>
+              <div class="mt-3 pt-3 border-top" style="border-color:var(--border)!important">
+                <div class="fw-bold small mb-2">Kegiatan Belum Terdokumentasi</div>
+                <div id="belum" class="small"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 5: ADMIN - KEGIATAN & REKAP ===== -->
+      <section id="view-admin-kegiatan" class="view-panel d-none">
+        <div class="row g-3">
+          <div class="col-12 col-lg-4">
+            <div class="card-x">
+              <div class="card-head">
+                <h5 class="card-title-x"><i class="bi bi-plus-circle-fill" style="color:var(--primary)"></i>Buat Kegiatan Baru</h5>
+              </div>
+              <div class="mb-2">
+                <label class="form-label-x" for="kNama">Nama Kegiatan</label>
+                <input id="kNama" class="form-control" placeholder="Contoh: Orientasi Peserta Didik">
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <label class="form-label-x" for="kTgl">Tanggal</label>
+                  <input type="date" id="kTgl" class="form-control">
+                </div>
+                <div class="col-6">
+                  <label class="form-label-x" for="kWaktu">Waktu</label>
+                  <input type="time" id="kWaktu" class="form-control">
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label-x" for="kInst">Institusi Pendidikan (Opsional)</label>
+                <input id="kInst" class="form-control" placeholder="Nama institusi">
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-5">
+                  <label class="form-label-x" for="kJml">Jml Orang</label>
+                  <input id="kJml" type="number" min="0" class="form-control" placeholder="0">
+                </div>
+                <div class="col-7">
+                  <label class="form-label-x" for="kTarif">Tarif / Orang (Rp)</label>
+                  <input id="kTarif" type="number" min="0" class="form-control" placeholder="0">
+                </div>
+              </div>
+              <button class="btn btn-primary w-100" onclick="tambahKegiatan()">
+                <i class="bi bi-check2-circle"></i> Simpan Kegiatan
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <div class="card-x">
+              <div class="card-head flex-wrap">
+                <h5 class="card-title-x"><i class="bi bi-list-ul" style="color:var(--teal)"></i>Seluruh Data Kegiatan &amp; Rekap</h5>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-soft-teal btn-sm" onclick="unduhCsv()">
+                    <i class="bi bi-filetype-csv"></i> Unduh CSV
+                  </button>
+                </div>
+              </div>
+              <div class="mb-3">
+                <input type="text" id="admCariKeg" class="form-control" placeholder="Cari kegiatan, tanggal, institusi, atau nama pemateri…" oninput="renderRekapAdmin()">
+              </div>
+              <div id="rekap"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 5B: ADMIN - DOKUMENTASI KEGIATAN (FOLDER & GALLERY) ===== -->
+      <section id="view-admin-dokumentasi" class="view-panel d-none">
+        <div id="dokFolderHome">
+          <div class="row g-3 mb-3" id="dokKpi"></div>
+          <div class="card-x">
+            <div class="row g-2 align-items-end">
+              <div class="col-12 col-md-5">
+                <label class="form-label-x" for="dokCari">Cari Folder Kegiatan / Pokja</label>
+                <input type="text" id="dokCari" class="form-control" placeholder="Ketik nama kegiatan, tanggal, atau pokja…" oninput="renderDokFolders()">
+              </div>
+              <div class="col-6 col-md-4">
+                <label class="form-label-x" for="dokFilterPokja">Filter Pokja</label>
+                <select id="dokFilterPokja" class="form-select" onchange="renderDokFolders()"></select>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label-x" for="dokFilterStatus">Status Foto</label>
+                <select id="dokFilterStatus" class="form-select" onchange="renderDokFolders()">
+                  <option value="semua">Semua Kegiatan</option>
+                  <option value="ada">Sudah Ada Foto</option>
+                  <option value="kosong">Belum Ada Foto</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="folder-grid" id="dokFolderGrid"></div>
+        </div>
+
+        <div id="dokFolderDetail" class="d-none">
+          <div class="card-x">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <button class="btn btn-soft btn-sm text-nowrap" onclick="tutupFolderDok()">
+                  <i class="bi bi-arrow-left"></i> Semua Folder
+                </button>
+                <div class="min-w-0">
+                  <div class="fw-bold text-truncate" id="dokDetailTitle">-</div>
+                  <div class="small" style="color:var(--text-muted)" id="dokDetailSub">-</div>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-soft-teal btn-sm" onclick="muatUlangFolderDok()">
+                  <i class="bi bi-arrow-clockwise"></i> Muat Ulang Preview
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="dokDetailBody"></div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 6: ADMIN - POKJA & ANGGOTA ===== -->
+      <section id="view-admin-anggota" class="view-panel d-none">
+        <div class="card-x">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-5">
+              <label class="form-label-x" for="pNama">Tambah Pokja Baru</label>
+              <div class="d-flex gap-2">
+                <input id="pNama" class="form-control" placeholder="Nama pokja baru (cth: KPS)">
+                <button class="btn btn-primary text-nowrap" onclick="tambahPokja()">
+                  <i class="bi bi-plus-lg"></i> Tambah
+                </button>
+              </div>
+            </div>
+            <div class="col-12 col-md-7">
+              <label class="form-label-x" for="admCariAnggota">Cari Anggota / Pokja</label>
+              <input id="admCariAnggota" class="form-control" placeholder="Ketik nama anggota atau pokja…" oninput="renderMasterAdmin()">
+            </div>
+          </div>
+        </div>
+        <div class="row g-3" id="master"></div>
+      </section>
+
+      <!-- ===== VIEW 7: ADMIN - REKAP HONOR PEMATERI ===== -->
+      <section id="view-admin-honor" class="view-panel d-none">
+        <div class="card-x">
+          <div class="card-head flex-wrap">
+            <h5 class="card-title-x"><i class="bi bi-cash-stack" style="color:var(--warning)"></i>Rekap Honor Pemateri</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-soft btn-sm" onclick="bagiRataHonor(true)" title="Hitung ulang bagi rata per pokja lalu per pemateri">
+                <i class="bi bi-calculator"></i> Bagi Rata Otomatis
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="simpanHonor()">
+                <i class="bi bi-save2"></i> Simpan Honor
+              </button>
+              <button class="btn btn-soft-teal btn-sm" onclick="eksporExcel()">
+                <i class="bi bi-file-earmark-excel"></i> Unduh Excel
+              </button>
+              <button class="btn btn-soft-danger btn-sm" onclick="eksporPdf()">
+                <i class="bi bi-file-earmark-pdf"></i> Unduh PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-12 col-md-4">
+              <label class="form-label-x" for="hKeg">Filter Kegiatan</label>
+              <select id="hKeg" class="form-select" onchange="tampilHonor()"></select>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label-x" for="judul1">Judul Laporan Baris 1</label>
+              <input id="judul1" class="form-control">
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label-x" for="judul2">Judul Laporan Baris 2</label>
+              <input id="judul2" class="form-control">
+            </div>
+          </div>
+
+          <div id="hBlok" class="mb-3"></div>
+          <div class="table-responsive mb-3" id="hTabel"></div>
+          <div id="hTotal" class="p-3 rounded-3" style="background:var(--surface-soft);border:1px solid var(--border)"></div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 8: ADMIN - PENGATURAN LENGKAP ===== -->
+      <section id="view-admin-atur" class="view-panel d-none">
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            <div class="card-x">
+              <div class="card-head">
+                <h5 class="card-title-x"><i class="bi bi-gear-fill" style="color:var(--primary)"></i>Identitas &amp; Keamanan Aplikasi</h5>
+              </div>
+              <div class="mb-3">
+                <label class="form-label-x" for="sNama">Nama Aplikasi</label>
+                <input id="sNama" class="form-control" placeholder="SiPokja">
+              </div>
+              <div class="mb-3">
+                <label class="form-label-x" for="sSub">Subjudul / Nama Instansi</label>
+                <input id="sSub" class="form-control" placeholder="RSUD Drs. H. Amri Tambunan">
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-8">
+                  <label class="form-label-x" for="sHonorTitle">Default Judul Baris 1 Laporan Honor</label>
+                  <input id="sHonorTitle" class="form-control" placeholder="RINCIAN HONOR PEMATERI ORIENTASI PESERTA DIDIK">
+                </div>
+                <div class="col-12 col-sm-4">
+                  <label class="form-label-x" for="sDefaultTarif">Default Tarif / Peserta (Rp)</label>
+                  <input id="sDefaultTarif" type="number" min="0" class="form-control" placeholder="50000">
+                </div>
+              </div>
+              <hr class="my-3" style="border-color:var(--border)">
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-6">
+                  <label class="form-label-x" for="sSandi">Sandi Admin Baru (Opsional, min. 8 karakter)</label>
+                  <input type="password" id="sSandi" class="form-control" placeholder="Kosongkan jika tidak diubah">
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label class="form-label-x" for="sSandi2">Konfirmasi Sandi Baru</label>
+                  <input type="password" id="sSandi2" class="form-control" placeholder="Ulangi sandi baru">
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="simpanPengaturan()">
+                <i class="bi bi-check2-circle"></i> Simpan Semua Pengaturan
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="card-x">
+              <div class="card-head">
+                <h5 class="card-title-x"><i class="bi bi-hdd-network" style="color:var(--teal)"></i>Penyimpanan &amp; Backup</h5>
+              </div>
+              <div class="d-grid gap-2 mb-3">
+                <a id="linkSheet" href="#" target="_blank" rel="noopener" class="btn btn-soft-teal justify-content-start">
+                  <i class="bi bi-table"></i> Buka Database Google Sheets
+                </a>
+                <a id="linkFolder" href="#" target="_blank" rel="noopener" class="btn btn-soft justify-content-start">
+                  <i class="bi bi-folder2-open"></i> Buka Folder Foto Google Drive
+                </a>
+                <button class="btn btn-soft justify-content-start" onclick="unduhCsv()">
+                  <i class="bi bi-download"></i> Unduh Backup Absensi (CSV)
+                </button>
+              </div>
+              <div class="small p-3 rounded-3" style="background:var(--surface-soft);border:1px solid var(--border);color:var(--text-muted)">
+                <div><strong>Zona Waktu:</strong> <span id="infoTz">Asia/Jakarta</span></div>
+                <div class="mt-1"><strong>Ringkasan Data:</strong> <span id="infoDbStat">-</span></div>
+              </div>
+            </div>
+
+            <div class="card-x">
+              <div class="card-head">
+                <h5 class="card-title-x"><i class="bi bi-palette" style="color:var(--warning)"></i>Preferensi Tampilan</h5>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <div class="fw-semibold">Mode Gelap / Terang</div>
+                  <div class="small" style="color:var(--text-muted)">Tersimpan otomatis di perangkat ini</div>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="toggleTema()">
+                  <i class="bi bi-circle-half"></i> Ganti Tema
+                </button>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold">Mode Sidebar Desktop</div>
+                  <div class="small" style="color:var(--text-muted)">Lebar penuh atau ringkas (ikon saja)</div>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="toggleSidebarDesktop()">
+                  <i class="bi bi-layout-sidebar"></i> Lipat / Buka
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ===== MOBILE BOTTOM NAV ===== -->
+<nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Mobile">
+  <button class="mob-tab mob-penginput active" data-mob="input" onclick="bukaView('input')">
+    <i class="bi bi-clipboard2-check"></i><span>Input</span>
+  </button>
+  <button class="mob-tab mob-penginput" data-mob="riwayat" onclick="bukaView('riwayat')">
+    <i class="bi bi-clock-history"></i><span>Riwayat</span>
+  </button>
+  <button class="mob-tab" data-mob="admin" onclick="bukaAdminQuick()">
+    <i class="bi bi-shield-lock"></i><span>Admin</span>
+  </button>
+  <button class="mob-tab" onclick="bukaSidebarMobile()">
+    <i class="bi bi-list"></i><span>Menu</span>
+  </button>
+</nav>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<!-- ===== MODAL PREVIEW FOTO ===== -->
+<div class="modal fade" id="modalFoto" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-sheet">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-image me-2"></i>Pratinjau Dokumentasi</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body text-center p-2">
+        <img id="besar" class="img-fluid rounded-3" alt="Foto dokumentasi" style="max-height:70vh;object-fit:contain">
+      </div>
+      <div class="modal-footer">
+        <a id="unduh" class="btn btn-primary btn-sm" download="dokumentasi.jpg"><i class="bi bi-download"></i> Unduh Foto</a>
+        <button class="btn btn-soft btn-sm" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL EDIT KEGIATAN ===== -->
+<div class="modal fade" id="modalEditKeg" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Kegiatan</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="ekId">
+        <div class="mb-2">
+          <label class="form-label-x" for="ekNama">Nama Kegiatan</label>
+          <input id="ekNama" class="form-control">
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-6"><label class="form-label-x" for="ekTgl">Tanggal</label><input type="date" id="ekTgl" class="form-control"></div>
+          <div class="col-6"><label class="form-label-x" for="ekWaktu">Waktu</label><input type="time" id="ekWaktu" class="form-control"></div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label-x" for="ekInst">Institusi Pendidikan</label>
+          <input id="ekInst" class="form-control">
+        </div>
+        <div class="row g-2">
+          <div class="col-5"><label class="form-label-x" for="ekJml">Jumlah Orang</label><input type="number" min="0" id="ekJml" class="form-control"></div>
+          <div class="col-7"><label class="form-label-x" for="ekTarif">Tarif / Orang</label><input type="number" min="0" id="ekTarif" class="form-control"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-soft btn-sm" data-bs-dismiss="modal">Batal</button>
+        <button class="btn btn-primary btn-sm" onclick="simpanEditKeg()"><i class="bi bi-check2"></i> Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL EDIT POKJA ===== -->
+<div class="modal fade" id="modalEditPokja" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0">Ubah Nama Pokja</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="epId">
+        <label class="form-label-x" for="epNama">Nama Pokja</label>
+        <input id="epNama" class="form-control">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-soft btn-sm" data-bs-dismiss="modal">Batal</button>
+        <button class="btn btn-primary btn-sm" onclick="simpanEditPokja()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL EDIT ANGGOTA ===== -->
+<div class="modal fade" id="modalEditAnggota" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0">Edit Anggota</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="eaId">
+        <div class="mb-2">
+          <label class="form-label-x" for="eaNama">Nama Lengkap</label>
+          <input id="eaNama" class="form-control">
+        </div>
+        <div>
+          <label class="form-label-x" for="eaPokja">Pokja</label>
+          <select id="eaPokja" class="form-select"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-soft btn-sm" data-bs-dismiss="modal">Batal</button>
+        <button class="btn btn-primary btn-sm" onclick="simpanEditAnggota()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL KONFIRMASI ===== -->
+<div class="modal fade" id="modalConfirm" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0" id="cfTitle">Konfirmasi</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body small" id="cfMsg">Apakah Anda yakin ingin melanjutkan tindakan ini?</div>
+      <div class="modal-footer">
+        <button class="btn btn-soft btn-sm" data-bs-dismiss="modal">Batal</button>
+        <button class="btn btn-soft-danger btn-sm" id="cfOkBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOADING OVERLAY ===== -->
+<div id="loadingOverlay" role="status" aria-live="assertive">
+  <div class="loading-box">
+    <div class="spinner-border text-primary" style="width:2.4rem;height:2.4rem"></div>
+    <div class="fw-semibold" id="prosesText">Memproses…</div>
+  </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+/* Pengganti google.script.run memakai fetch */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzHCzk-9xxCNoA5ZtCor3rtuvANEtep6YTJAzL4bw7MrTNpa7elxRpw_1bVg4JKaO3HLw/exec';
+const buatRun = (ok, gagal) => new Proxy({}, { get: (_, fn) => {
+  if (fn === 'withSuccessHandler') return f => buatRun(f, gagal);
+  if (fn === 'withFailureHandler') return f => buatRun(ok, f);
+  return (...args) => fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn, args }) })
+    .then(r => r.json())
+    .then(r => { if (!r.ok) throw new Error(r.error); return r.data; })
+    .then(d => ok && ok(d), e => gagal && gagal(e));
+}});
+window.google = { script: { get run() { return buatRun(); } } };
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const hariIni = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+const fmtRibuan = v => {
+  const d = String(v ?? '').replace(/\D/g, '');
+  return d ? Number(d).toLocaleString('id-ID') : '';
+};
+const tglPanjang = t => {
+  if (!t) return '-';
+  const d = new Date(t + 'T00:00');
+  return isNaN(d) ? t : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+
+let D = null, A = null, token = null, currentView = 'input';
+let chartPokja = null, chartDok = null;
+let antre = 0, jamTimer = null;
+let confirmCb = null;
+
+const PROSES_LABEL = {
+  getPublik: 'Memuat data aplikasi…',
+  kirimAbsen: 'Mengunggah foto & menyimpan absensi…',
+  login: 'Memverifikasi sandi admin…',
+  logout: 'Mengakhiri sesi admin…',
+  getAdmin: 'Memuat seluruh data admin…',
+  adminAksi: 'Menyimpan perubahan ke server…',
+  getFoto: 'Mengambil foto dokumentasi…',
+  getFotoPublik: 'Mengambil foto dokumentasi…',
+  getFolderFoto: 'Memuat preview foto dalam folder…'
+};
+
+const VIEW_META = {
+  'input': ['Input Absensi', 'Formulir kehadiran & dokumentasi kegiatan pokja'],
+  'riwayat': ['Riwayat Input Kegiatan', 'Daftar kehadiran & status dokumentasi yang telah dikirim'],
+  'admin-login': ['Panel Administrator', 'Autentikasi diperlukan untuk mengelola data'],
+  'admin-ringkasan': ['Dashboard Ringkasan', 'Statistik kehadiran, progres dokumentasi & insight'],
+  'admin-kegiatan': ['Kegiatan & Rekap', 'Kelola jadwal, absensi, foto dokumentasi & ekspor CSV'],
+  'admin-dokumentasi': ['Dokumentasi Kegiatan', 'Folder per kegiatan dengan preview seluruh foto dari tiap pokja'],
+  'admin-anggota': ['Pokja & Anggota', 'Manajemen kelompok kerja & daftar pemateri'],
+  'admin-honor': ['Rekap Honor Pemateri', 'Perhitungan pagu, honor & ekspor Excel/PDF'],
+  'admin-atur': ['Pengaturan Lengkap', 'Identitas aplikasi, keamanan & koneksi penyimpanan']
+};
+
+/* ===== LOADING & SERVER CALLS ===== */
+function setProgress(active) {
+  const bar = $('topProgress');
+  if (active) {
+    bar.classList.remove('done');
+    bar.classList.add('active');
+    $('syncPill').classList.remove('ready');
+    $('syncText').textContent = 'Sinkronisasi…';
+  } else {
+    bar.classList.remove('active');
+    bar.classList.add('done');
+    setTimeout(() => bar.classList.remove('done'), 320);
+    $('syncPill').classList.add('ready');
+    $('syncText').textContent = 'Siap';
+  }
+}
+
+function sibuk(teks) {
+  clearInterval(jamTimer);
+  if (teks) {
+    const mulai = Date.now();
+    const tulis = () => $('prosesText').textContent = `${teks} (${Math.round((Date.now() - mulai) / 1000)} dtk)`;
+    tulis();
+    jamTimer = setInterval(tulis, 1000);
+    setProgress(true);
+  } else {
+    setProgress(false);
+  }
+  $('loadingOverlay').classList.toggle('on', !!teks);
+}
+
+function panggil(fn, ...args) {
+  antre++;
+  sibuk(PROSES_LABEL[fn] || 'Memproses…');
+  const selesai = () => { if (!--antre) sibuk(''); };
+  return new Promise((ok, gagal) => google.script.run
+    .withSuccessHandler(r => { selesai(); ok(r); })
+    .withFailureHandler(e => {
+      selesai();
+      toast(e?.message || 'Terjadi kesalahan server', 'danger');
+      gagal(e);
+    })[fn](...args));
+}
+
+/* ===== TOAST & CONFIRM MODAL ===== */
+function toast(msg, type = 'success') {
+  const icons = { success: 'bi-check-circle-fill', danger: 'bi-exclamation-octagon-fill', warning: 'bi-exclamation-triangle-fill', info: 'bi-info-circle-fill' };
+  const el = document.createElement('div');
+  el.className = `toast-x ${type}`;
+  el.innerHTML = `<i class="bi ${icons[type] || icons.info} fs-5"></i><span>${esc(msg)}</span>`;
+  $('toastWrap').appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(20px)';
+    el.style.transition = 'all 0.2s ease';
+    setTimeout(() => el.remove(), 220);
+  }, 4200);
+}
+
+function konfirmasi(title, msg, onOk) {
+  $('cfTitle').textContent = title;
+  $('cfMsg').textContent = msg;
+  confirmCb = onOk;
+  bootstrap.Modal.getOrCreateInstance($('modalConfirm')).show();
+}
+$('cfOkBtn').addEventListener('click', () => {
+  bootstrap.Modal.getOrCreateInstance($('modalConfirm')).hide();
+  if (confirmCb) { const fn = confirmCb; confirmCb = null; fn(); }
+});
+
+/* ===== THEME & SIDEBAR ===== */
+function applyTema(v) {
+  document.documentElement.dataset.bsTheme = v;
+  try { localStorage.setItem('tema', v); } catch (e) {}
+  $('temaIcon').className = v === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+  if (A && currentView === 'admin-ringkasan') renderDashboard();
+}
+function toggleTema() {
+  applyTema(document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark');
+}
+
+function toggleSidebar() {
+  if (window.innerWidth < 992) {
+    const open = $('sidebar').classList.toggle('open');
+    $('sidebarBackdrop').classList.toggle('show', open);
+  } else {
+    toggleSidebarDesktop();
+  }
+}
+function toggleSidebarDesktop() {
+  const mini = document.body.classList.toggle('sidebar-mini');
+  try { localStorage.setItem('sidebarMini', mini ? '1' : '0'); } catch (e) {}
+}
+function bukaSidebarMobile() {
+  $('sidebar').classList.add('open');
+  $('sidebarBackdrop').classList.add('show');
+}
+function tutupSidebar() {
+  $('sidebar').classList.remove('open');
+  $('sidebarBackdrop').classList.remove('show');
+}
+
+function toggleSandi(inputId, btn) {
+  const inp = $(inputId);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.innerHTML = `<i class="bi ${show ? 'bi-eye-slash' : 'bi-eye'}"></i>`;
+}
+
+/* ===== SPA ROUTING ===== */
+function bukaView(view) {
+  if (view.startsWith('admin-') && view !== 'admin-login' && !token) {
+    view = 'admin-login';
+  }
+  currentView = view;
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('d-none', p.id !== 'view-' + view));
+  document.querySelectorAll('.side-link[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+
+  // Sync mobile bottom nav
+  document.querySelectorAll('.mob-tab[data-mob]').forEach(b => {
+    const m = b.dataset.mob;
+    b.classList.toggle('active', (m === 'input' && view === 'input') || (m === 'riwayat' && view === 'riwayat') || (m === 'admin' && view.startsWith('admin-')));
+  });
+
+  const [title, sub] = VIEW_META[view] || ['SiPokja', ''];
+  $('pageTitle').textContent = title;
+  $('pageSub').textContent = sub;
+
+  tutupSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (view === 'riwayat' && D) renderRiwayat();
+  if (view === 'admin-ringkasan' && A) renderDashboard();
+  if (view === 'admin-kegiatan' && A) renderRekapAdmin();
+  if (view === 'admin-dokumentasi' && A) initDokView();
+  if (view === 'admin-anggota' && A) renderMasterAdmin();
+  if (view === 'admin-honor' && A) isiHonor();
+  if (view === 'admin-atur' && A) isiPengaturan();
+}
+
+function bukaAdminQuick() {
+  bukaView(token ? 'admin-ringkasan' : 'admin-login');
+}
+
+function updateBrand(name, sub) {
+  const n = name || 'SiPokja';
+  const s = sub || 'Absensi & Dokumentasi Pokja';
+  document.title = n;
+  $('brandNama').textContent = n;
+  $('brandSub').textContent = s;
+  $('heroJudul').textContent = n;
+  $('heroSub').textContent = s;
+}
+
+function updateAdminUI(loggedIn) {
+  if ($('penginputNavGroup')) $('penginputNavGroup').classList.toggle('d-none', loggedIn);
+  document.querySelectorAll('.mob-penginput').forEach(el => el.classList.toggle('d-none', loggedIn));
+  $('adminNavGroup').classList.toggle('d-none', !loggedIn);
+  $('navAdminLogin').classList.toggle('d-none', loggedIn);
+  $('btnLogout').style.display = loggedIn ? 'flex' : 'none';
+  $('roleDot').classList.toggle('admin', loggedIn);
+  $('roleTitle').textContent = loggedIn ? 'Administrator' : 'Mode Penginput';
+  $('roleSub').textContent = loggedIn ? 'Akses Penuh' : 'Akses Publik';
+}
+
+/* ===== DATA REFRESH ===== */
+async function segarkanAktif() {
+  if (token && currentView.startsWith('admin-')) {
+    await segarkanAdmin();
+    toast('Data admin diperbarui', 'info');
+  } else {
+    await muatPublik();
+    toast('Data diperbarui', 'info');
+  }
+}
+
+async function muatPublik() {
+  D = await panggil('getPublik');
+  tampilPublik();
+  if (currentView === 'riwayat') renderRiwayat();
+}
+
+function tampilPublik() {
+  try { localStorage.setItem('publik', JSON.stringify(D)); } catch (e) {}
+  updateBrand(D.appName, D.appSubtitle);
+  const pilihanPok = $('pok').value;
+  const pilihanKeg = $('keg').value;
+
+  $('pok').innerHTML = '<option value="">— Pilih Pokja —</option>' +
+    D.pokja.map(p => `<option value="${esc(p.nama)}">${esc(p.nama)}</option>`).join('');
+  $('pok').value = D.pokja.some(p => p.nama === pilihanPok) ? pilihanPok : '';
+
+  // Filter dropdown di riwayat
+  const rwP = $('rwPokja').value;
+  $('rwPokja').innerHTML = '<option value="">Semua Pokja</option>' +
+    D.pokja.map(p => `<option value="${esc(p.nama)}">${esc(p.nama)}</option>`).join('');
+  $('rwPokja').value = D.pokja.some(p => p.nama === rwP) ? rwP : '';
+
+  // Badge jumlah kegiatan dengan absensi
+  const kegTerisi = new Set(D.absensi.map(a => a.kegiatanId)).size;
+  $('badgeRiwayat').textContent = kegTerisi;
+  $('badgeRiwayat').classList.toggle('d-none', kegTerisi === 0);
+
+  isiKegiatan();
+  if ([...$('keg').options].some(o => o.value === pilihanKeg)) {
+    $('keg').value = pilihanKeg;
+    isiNama();
+  }
+}
+
+function isiKegiatan() {
+  const tgl = $('tgl').value;
+  const list = D.kegiatan.filter(k => k.tanggal === tgl);
+  $('keg').innerHTML = list.length
+    ? list.map(k => `<option value="${esc(k.id)}">${esc(k.waktu)} · ${esc(k.nama)}</option>`).join('')
+    : '<option value="">Tidak ada kegiatan di tanggal ini</option>';
+  isiNama();
+}
+
+function isiNama() {
+  const k = D.kegiatan.find(x => x.id === $('keg').value);
+  const pok = $('pok').value;
+  const hadir = k ? D.absensi.filter(a => a.kegiatanId === k.id).map(a => a.nama.toLowerCase()) : [];
+
+  $('info').textContent = !pok
+    ? 'Pilih pokja terlebih dahulu untuk menampilkan daftar anggota.'
+    : !k
+      ? 'Belum ada jadwal kegiatan pada tanggal yang dipilih.'
+      : `Menampilkan anggota pokja ${pok} untuk "${k.nama}" (${k.waktu})`;
+
+  const anggotaPok = D.anggota.filter(a => a.pokja === pok);
+  $('daftar').innerHTML = !pok
+    ? '<div class="member-empty"><i class="bi bi-arrow-up-circle d-block fs-3 mb-1"></i>Pilih Pokja di atas untuk memuat daftar nama.</div>'
+    : !anggotaPok.length
+      ? '<div class="member-empty">Belum ada nama tersimpan di pokja ini. Ketik nama baru di bawah.</div>'
+      : anggotaPok.map(a => {
+          const sudah = hadir.includes(a.nama.toLowerCase());
+          return `<label class="member-item ${sudah ? 'done' : ''}" data-nama="${esc(a.nama.toLowerCase())}">
+            <input type="checkbox" class="form-check-input cekNama" value="${esc(a.nama)}" ${sudah ? 'checked disabled' : ''} onchange="updateSummaryBar()">
+            <span class="flex-grow-1">${esc(a.nama)}</span>
+            ${sudah ? '<span class="chip chip-teal"><i class="bi bi-check2"></i> Sudah hadir</span>' : ''}
+          </label>`;
+        }).join('');
+
+  filterChecklist();
+
+  const sudahDok = !!k && !!pok && D.sudahDok.includes(k.id + '|' + pok);
+  $('areaFoto').classList.toggle('d-none', sudahDok);
+  $('infoDokSudah').classList.toggle('d-none', !sudahDok);
+
+  const chip = $('statusDokChip');
+  if (!k || !pok) {
+    chip.className = 'chip chip-blue';
+    chip.textContent = 'Pilih kegiatan';
+  } else if (sudahDok) {
+    chip.className = 'chip chip-teal';
+    chip.innerHTML = '<i class="bi bi-check-circle-fill"></i> Dok. Lengkap';
+  } else {
+    chip.className = 'chip chip-amber';
+    chip.innerHTML = '<i class="bi bi-camera"></i> Perlu 3 Foto';
+  }
+
+  updateSummaryBar();
+}
+
+function filterChecklist() {
+  const q = ($('cariAnggotaInput').value || '').toLowerCase().trim();
+  document.querySelectorAll('#daftar .member-item').forEach(el => {
+    el.classList.toggle('d-none-soft', q && !el.dataset.nama.includes(q));
+  });
+}
+
+function pilihSemuaNama(cek) {
+  document.querySelectorAll('#daftar .cekNama:not(:disabled)').forEach(el => {
+    if (!el.closest('.member-item').classList.contains('d-none-soft')) el.checked = cek;
+  });
+  updateSummaryBar();
+}
+
+function updateSummaryBar() {
+  const checked = document.querySelectorAll('.cekNama:checked:not(:disabled)').length;
+  const baru = $('baru').value.split('\n').filter(n => n.trim()).length;
+  const totalNama = checked + baru;
+  const files = [...document.querySelectorAll('.inFoto')].filter(i => i.files && i.files[0]).length;
+
+  $('countPilih').textContent = `${totalNama} dipilih`;
+  $('fotoCountChip').textContent = `${files}/3 foto`;
+  $('fotoCountChip').className = files === 3 ? 'chip chip-teal' : 'chip chip-amber';
+
+  const k = D?.kegiatan.find(x => x.id === $('keg').value);
+  const pok = $('pok').value;
+  const sudahDok = !!k && !!pok && D.sudahDok.includes(k.id + '|' + pok);
+
+  $('sumText').textContent = `${totalNama} nama siap dikirim`;
+  $('sumSub').textContent = !pok || !k
+    ? 'Lengkapi pilihan pokja & kegiatan'
+    : sudahDok
+      ? `${pok} · Dokumentasi sudah lengkap`
+      : `${pok} · Foto terunggah: ${files}/3`;
+}
+
+/* ===== PHOTO COMPRESSION & PREVIEW ===== */
+function kompres(file) {
+  return new Promise((ok, gagal) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = img.width * s;
+      c.height = img.height * s;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      let q = 0.82, hasil;
+      do {
+        hasil = c.toDataURL('image/jpeg', q).split(',')[1];
+        q -= 0.08;
+      } while (hasil.length * 0.75 > 1.9 * 1024 * 1024 && q > 0.2);
+      URL.revokeObjectURL(url);
+      ok(hasil);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      gagal(new Error('Format foto tidak didukung. Gunakan JPG atau PNG.'));
+    };
+    img.src = url;
+  });
+}
+
+const cacheFoto = new Map();
+function siapkanFoto(f) {
+  if (!cacheFoto.has(f)) {
+    const p = kompres(f);
+    p.catch(() => {});
+    cacheFoto.set(f, p);
+  }
+  return cacheFoto.get(f);
+}
+
+function pratinjauFoto() {
+  document.querySelectorAll('.inFoto').forEach(inp => {
+    const tile = inp.closest('.photo-tile');
+    const f = inp.files[0];
+    if (tile.dataset.url) URL.revokeObjectURL(tile.dataset.url);
+    tile.dataset.url = f ? URL.createObjectURL(f) : '';
+    tile.style.backgroundImage = f ? `url("${tile.dataset.url}")` : '';
+    tile.classList.toggle('isi', !!f);
+  });
+  updateSummaryBar();
+}
+
+function hapusFotoTile(idx, e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const inp = document.querySelector(`.inFoto[data-idx="${idx}"]`);
+  if (inp) inp.value = '';
+  pratinjauFoto();
+}
+
+document.addEventListener('change', e => {
+  if (e.target.matches('.inFoto')) {
+    pratinjauFoto();
+    const f = e.target.files[0];
+    if (f) siapkanFoto(f);
+  }
+});
+
+async function kirim() {
+  const id = $('keg').value;
+  const pokja = $('pok').value;
+  const nama = [...document.querySelectorAll('.cekNama:checked:not(:disabled)')].map(x => x.value)
+    .concat($('baru').value.split('\n')).filter(n => n.trim());
+
+  if (!pokja || !id || !nama.length) {
+    return toast('Pilih pokja, kegiatan, dan minimal 1 nama yang hadir.', 'warning');
+  }
+
+  let foto = [];
+  if (!D.sudahDok.includes(id + '|' + pokja)) {
+    const files = [...document.querySelectorAll('.inFoto')].map(i => i.files[0]).filter(Boolean);
+    if (files.length !== 3) return toast('Lengkapi tepat 3 foto dokumentasi.', 'warning');
+    try {
+      for (const [i, f] of files.entries()) {
+        sibuk(`Mengompres foto ${i + 1} dari 3…`);
+        foto.push(await siapkanFoto(f));
+      }
+    } catch (e) {
+      sibuk('');
+      return toast(e.message, 'danger');
+    }
+  }
+
+  const btn = $('btnKirim');
+  btn.disabled = true;
+  try {
+    const r = await panggil('kirimAbsen', { kegiatanId: id, pokja, nama, foto });
+    $('baru').value = '';
+    document.querySelectorAll('.inFoto').forEach(i => i.value = '');
+    pratinjauFoto();
+    D = r.data;
+    tampilPublik();
+    toast(`Berhasil! ${r.n} nama tercatat.`, 'success');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ===== PENGINPUT: RIWAYAT INPUT KEGIATAN ===== */
+function resetFilterRiwayat() {
+  $('rwCari').value = '';
+  $('rwPokja').value = '';
+  $('rwTanggal').value = '';
+  renderRiwayat();
+}
+
+function renderRiwayat() {
+  if (!D) return;
+  const q = ($('rwCari').value || '').toLowerCase().trim();
+  const fPok = $('rwPokja').value;
+  const fTgl = $('rwTanggal').value;
+
+  const kegMap = D.kegiatan
+    .map(k => ({
+      k,
+      abs: D.absensi.filter(a => a.kegiatanId === k.id),
+      dok: (D.dok || []).filter(d => d.kegiatanId === k.id)
+    }))
+    .filter(item => item.abs.length > 0 || item.dok.length > 0)
+    .sort((a, b) => b.k.tanggal.localeCompare(a.k.tanggal));
+
+  // Summary KPIs
+  const totalKeg = kegMap.length;
+  const totalHadir = kegMap.reduce((s, x) => s + x.abs.length, 0);
+  const totalLengkap = kegMap.filter(x => x.dok.length > 0).length;
+
+  $('riwayatKpi').innerHTML = [
+    ['blue', 'bi-calendar2-check', totalKeg, 'Kegiatan Terinput'],
+    ['teal', 'bi-people-fill', totalHadir, 'Total Kehadiran'],
+    ['amber', 'bi-images', totalLengkap, 'Sudah Dokumentasi']
+  ].map(([c, icon, val, lbl]) => `
+    <div class="col-4">
+      <div class="kpi-card">
+        <div class="kpi-icon ${c} d-none d-sm-grid"><i class="bi ${icon}"></i></div>
+        <div><div class="kpi-val">${val}</div><div class="kpi-lbl">${lbl}</div></div>
+      </div>
+    </div>`).join('');
+
+  const filtered = kegMap.filter(({ k, abs, dok }) => {
+    if (fTgl && k.tanggal !== fTgl) return false;
+    if (fPok && !abs.some(a => a.pokja === fPok) && !dok.some(d => d.pokja === fPok)) return false;
+    if (q) {
+      const hay = [k.nama, k.tanggal, ...abs.map(a => a.nama + ' ' + a.pokja)].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    $('riwayatList').innerHTML = `<div class="card-x empty-state">
+      <i class="bi bi-clock-history"></i>
+      <div class="fw-bold mb-1">Belum ada riwayat yang cocok</div>
+      <div class="small">Data input absensi dan dokumentasi yang dikirim akan otomatis muncul di sini.</div>
+    </div>`;
+    return;
+  }
+
+  $('riwayatList').innerHTML = filtered.map(({ k, abs, dok }) => {
+    const absShow = fPok ? abs.filter(a => a.pokja === fPok) : abs;
+    const dokShow = fPok ? dok.filter(d => d.pokja === fPok) : dok;
+    const pokList = [...new Set(absShow.map(a => a.pokja))];
+    return `<details class="acc-card">
+      <summary>
+        <div class="min-w-0">
+          <div class="fw-bold">${esc(k.nama)}</div>
+          <div class="small fw-normal" style="color:var(--text-muted)">
+            <i class="bi bi-calendar3 me-1"></i>${esc(tglPanjang(k.tanggal))} · ${esc(k.waktu)}
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+          <span class="chip chip-blue">${absShow.length} hadir</span>
+          ${dokShow.length ? '<span class="chip chip-teal"><i class="bi bi-check2-circle"></i> Dok. Ada</span>' : '<span class="chip chip-rose">Belum Dok.</span>'}
+        </div>
+      </summary>
+      <div class="acc-body pt-3">
+        ${pokList.length ? `<div class="mb-2 d-flex flex-wrap gap-1">${pokList.map(p => `<span class="chip chip-blue">${esc(p)}</span>`).join('')}</div>` : ''}
+        <div class="fw-semibold small mb-2" style="color:var(--text-muted)">Daftar Kehadiran</div>
+        <div class="row g-2 mb-3">
+          ${absShow.map(a => `<div class="col-12 col-sm-6">
+            <div class="p-2 px-3 rounded-3 d-flex justify-content-between align-items-center" style="background:var(--surface-soft);border:1px solid var(--border)">
+              <div class="min-w-0">
+                <div class="fw-semibold small text-truncate">${esc(a.nama)}</div>
+                <div style="font-size:11px;color:var(--text-muted)">${esc(a.pokja)} · ${esc(a.dikirim)}</div>
+              </div>
+              <i class="bi bi-check-circle-fill" style="color:var(--teal)"></i>
+            </div>
+          </div>`).join('')}
+        </div>
+        ${dokShow.length ? `<div class="fw-semibold small mb-2" style="color:var(--text-muted)">Dokumentasi Foto</div>
+          <div class="d-flex flex-column gap-2">
+            ${dokShow.map(d => `<div class="d-flex align-items-center flex-wrap gap-2">
+              <span class="chip chip-teal">${esc(d.pokja || 'Pokja')}</span>
+              ${[d.foto1, d.foto2, d.foto3].filter(Boolean).map((f, i) => `
+                <button class="btn btn-soft btn-sm" onclick="lihatFotoPublik('${esc(f)}')">
+                  <i class="bi bi-image"></i> Foto ${i + 1}
+                </button>`).join('')}
+            </div>`).join('')}
+          </div>` : ''}
+      </div>
+    </details>`;
+  }).join('');
+}
+
+async function lihatFotoPublik(id) {
+  const src = await panggil('getFotoPublik', id);
+  tampilModalFoto(src);
+}
+async function lihatFotoAdmin(id) {
+  const src = await panggil('getFoto', token, id);
+  tampilModalFoto(src);
+}
+function tampilModalFoto(src) {
+  $('besar').src = src;
+  $('unduh').href = src;
+  bootstrap.Modal.getOrCreateInstance($('modalFoto')).show();
+}
+
+/* ===== ADMIN AUTH ===== */
+async function masuk() {
+  const sandi = $('sandi').value;
+  if (!sandi) return toast('Masukkan sandi admin terlebih dahulu', 'warning');
+  token = await panggil('login', sandi);
+  $('sandi').value = '';
+  updateAdminUI(true);
+  await segarkanAdmin();
+  bukaView('admin-ringkasan');
+  toast('Berhasil masuk sebagai Administrator', 'success');
+}
+
+async function keluarAdmin() {
+  const t = token;
+  token = null;
+  A = null;
+  updateAdminUI(false);
+  bukaView('input');
+  try { await google.script.run.logout(t); } catch (e) {}
+  toast('Anda telah keluar dari mode Admin', 'info');
+}
+
+async function segarkanAdmin() {
+  A = await panggil('getAdmin', token);
+  D = A; // sinkronkan data publik juga
+  updateBrand(A.settings?.appName || A.appName, A.settings?.appSubtitle || A.appSubtitle);
+  tampilPublik();
+  updateAdminBadges();
+  renderDashboard();
+  renderRekapAdmin();
+  renderDokFolders();
+  if (activeDokKegId) renderDokDetail(activeDokKegId, false);
+  renderMasterAdmin();
+  isiHonor();
+  isiPengaturan();
+}
+
+function updateAdminBadges() {
+  if (!A) return;
+  const lewat = A.kegiatan.filter(k => k.tanggal <= hariIni());
+  const belum = lewat.filter(k => !A.dok.some(d => d.kegiatanId === k.id));
+  $('badgeBelumDok').textContent = belum.length;
+  $('badgeBelumDok').classList.toggle('d-none', belum.length === 0);
+  const totalFoto = A.dok.reduce((s, d) => s + [d.foto1, d.foto2, d.foto3].filter(Boolean).length, 0);
+  if ($('badgeJmlFoto')) {
+    $('badgeJmlFoto').textContent = totalFoto;
+    $('badgeJmlFoto').classList.toggle('d-none', totalFoto === 0);
+  }
+}
+
+async function aksi(namaAksi, data, pesanSukses = 'Perubahan tersimpan') {
+  A = await panggil('adminAksi', token, namaAksi, data);
+  D = A;
+  updateBrand(A.settings?.appName || A.appName, A.settings?.appSubtitle || A.appSubtitle);
+  tampilPublik();
+  updateAdminBadges();
+  renderDashboard();
+  renderRekapAdmin();
+  renderDokFolders();
+  if (activeDokKegId) renderDokDetail(activeDokKegId, false);
+  renderMasterAdmin();
+  isiHonor();
+  isiPengaturan();
+  toast(pesanSukses, 'success');
+}
+
+/* ===== ADMIN: DASHBOARD ===== */
+function renderDashboard() {
+  if (!A) return;
+  const lewat = A.kegiatan.filter(k => k.tanggal <= hariIni());
+  const sudahDokCount = lewat.filter(k => A.dok.some(d => d.kegiatanId === k.id)).length;
+  const belum = lewat.filter(k => !A.dok.some(d => d.kegiatanId === k.id));
+  const namaPokja = [...new Set(A.pokja.map(p => p.nama))];
+  const jumlah = namaPokja.map(p => A.absensi.filter(a => a.pokja === p).length);
+
+  $('kpi').innerHTML = [
+    ['blue', 'bi-calendar-event', A.kegiatan.length, 'Total Kegiatan'],
+    ['teal', 'bi-people-fill', A.absensi.length, 'Total Kehadiran'],
+    ['rose', 'bi-exclamation-triangle', belum.length, 'Belum Dokumentasi'],
+    ['amber', 'bi-diagram-3', A.pokja.length, `${A.anggota.length} Anggota`]
+  ].map(([c, icon, val, lbl]) => `
+    <div class="col-6 col-xl-3">
+      <div class="kpi-card">
+        <div class="kpi-icon ${c}"><i class="bi ${icon}"></i></div>
+        <div><div class="kpi-val">${val}</div><div class="kpi-lbl">${lbl}</div></div>
+      </div>
+    </div>`).join('');
+
+  const persen = lewat.length ? Math.round(sudahDokCount / lewat.length * 100) : 0;
+  const topVal = Math.max(0, ...jumlah);
+  const topNames = topVal ? namaPokja.filter((_, i) => jumlah[i] === topVal).join(', ') : '-';
+  $('ringkas').innerHTML = !lewat.length
+    ? 'Belum ada kegiatan yang berlangsung sampai hari ini.'
+    : `<strong>${persen}%</strong> kegiatan yang sudah berlangsung telah terdokumentasi (${sudahDokCount}/${lewat.length}). ` +
+      (topVal ? `Pokja dengan kehadiran terbanyak: <strong>${esc(topNames)}</strong> (${topVal} kehadiran).` : '');
+
+  $('belum').innerHTML = belum.length
+    ? belum.map(k => `<div class="d-flex justify-content-between align-items-center py-1 border-bottom" style="border-color:var(--border)!important">
+        <span class="text-truncate me-2"><i class="bi bi-exclamation-circle text-danger me-1"></i>${esc(k.nama)}</span>
+        <span class="chip chip-rose">${esc(k.tanggal)}</span>
+      </div>`).join('')
+    : '<div class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Semua kegiatan sudah terdokumentasi!</div>';
+
+  const isDark = document.documentElement.dataset.bsTheme === 'dark';
+  const txtCol = isDark ? '#cbd5e1' : '#475569';
+  const gridCol = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
+
+  if (chartPokja) chartPokja.destroy();
+  chartPokja = new Chart($('grafik'), {
+    type: 'bar',
+    data: {
+      labels: namaPokja,
+      datasets: [{
+        label: 'Kehadiran',
+        data: jumlah,
+        backgroundColor: '#2563eb',
+        borderRadius: 10,
+        maxBarThickness: 48
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: txtCol }, grid: { display: false } },
+        y: { beginAtZero: true, ticks: { precision: 0, color: txtCol }, grid: { color: gridCol } }
+      }
+    }
+  });
+
+  if (chartDok) chartDok.destroy();
+  chartDok = new Chart($('grafikDok'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Terdokumentasi', 'Belum Dok.'],
+      datasets: [{
+        data: [sudahDokCount, belum.length],
+        backgroundColor: ['#0d9488', '#e11d48'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '68%',
+      plugins: {
+        legend: { position: 'bottom', labels: { color: txtCol, padding: 14 } }
+      }
+    }
+  });
+}
+
+/* ===== ADMIN: KEGIATAN & REKAP ===== */
+async function tambahKegiatan() {
+  await aksi('kegiatan', {
+    nama: $('kNama').value,
+    tanggal: $('kTgl').value,
+    waktu: $('kWaktu').value,
+    institusi: $('kInst').value,
+    jumlah: $('kJml').value,
+    tarif: $('kTarif').value
+  }, 'Kegiatan baru ditambahkan');
+  ['kNama', 'kInst', 'kJml', 'kTarif'].forEach(id => $(id).value = '');
+}
+
+function bukaEditKeg(id) {
+  const k = A.kegiatan.find(x => x.id === id);
+  if (!k) return;
+  $('ekId').value = k.id;
+  $('ekNama').value = k.nama || '';
+  $('ekTgl').value = k.tanggal || '';
+  $('ekWaktu').value = k.waktu || '';
+  $('ekInst').value = k.institusi || '';
+  $('ekJml').value = k.jumlah || '';
+  $('ekTarif').value = k.tarif || '';
+  bootstrap.Modal.getOrCreateInstance($('modalEditKeg')).show();
+}
+
+async function simpanEditKeg() {
+  await aksi('editKegiatan', {
+    id: $('ekId').value,
+    nama: $('ekNama').value,
+    tanggal: $('ekTgl').value,
+    waktu: $('ekWaktu').value,
+    institusi: $('ekInst').value,
+    jumlah: $('ekJml').value,
+    tarif: $('ekTarif').value
+  }, 'Data kegiatan diperbarui');
+  bootstrap.Modal.getOrCreateInstance($('modalEditKeg')).hide();
+}
+
+function renderRekapAdmin() {
+  if (!A) return;
+  const q = ($('admCariKeg').value || '').toLowerCase().trim();
+  const list = [...A.kegiatan]
+    .sort((a, b) => b.tanggal.localeCompare(a.tanggal))
+    .filter(k => {
+      if (!q) return true;
+      const abs = A.absensi.filter(a => a.kegiatanId === k.id);
+      const hay = [k.nama, k.tanggal, k.institusi, ...abs.map(a => a.nama + ' ' + a.pokja)].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+  if (!list.length) {
+    $('rekap').innerHTML = '<div class="empty-state"><i class="bi bi-calendar-x"></i><div>Tidak ada kegiatan ditemukan.</div></div>';
+    return;
+  }
+
+  $('rekap').innerHTML = list.map(k => {
+    const h = A.absensi.filter(a => a.kegiatanId === k.id);
+    const dok = A.dok.filter(x => x.kegiatanId === k.id);
+    return `<details class="acc-card">
+      <summary>
+        <div class="min-w-0">
+          <div class="fw-bold">${esc(k.nama)}</div>
+          <div class="small fw-normal" style="color:var(--text-muted)">
+            ${esc(tglPanjang(k.tanggal))} · ${esc(k.waktu)} ${k.institusi ? `· ${esc(k.institusi)}` : ''}
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+          <span class="chip chip-blue">${h.length} hadir</span>
+          ${dok.length ? '<span class="chip chip-teal">Dok. Ada</span>' : '<span class="chip chip-amber">Belum Dok.</span>'}
+        </div>
+      </summary>
+      <div class="acc-body pt-3">
+        <div class="d-flex gap-2 mb-3 flex-wrap">
+          <button class="btn btn-soft btn-sm" onclick="bukaEditKeg('${esc(k.id)}')"><i class="bi bi-pencil"></i> Edit Kegiatan</button>
+          ${!h.length ? `<button class="btn btn-soft-danger btn-sm" onclick="hapusData('Kegiatan','${esc(k.id)}','Hapus kegiatan ini?')"><i class="bi bi-trash"></i> Hapus Kegiatan</button>` : ''}
+        </div>
+        ${h.length ? `<div class="fw-semibold small mb-2" style="color:var(--text-muted)">Daftar Hadir (${h.length})</div>
+          <div class="d-flex flex-column gap-2 mb-3">
+            ${h.map(a => `<div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-3" style="background:var(--surface-soft);border:1px solid var(--border)">
+              <div class="min-w-0">
+                <div class="fw-semibold small">${esc(a.nama)}</div>
+                <div style="font-size:11px;color:var(--text-muted)">${esc(a.pokja)} · ${esc(a.dikirim)} ${a.honor ? `· Honor: ${rp(a.honor)}` : ''}</div>
+              </div>
+              <button class="btn btn-soft-danger btn-sm" onclick="hapusData('Absensi','${esc(a.id)}','Hapus absensi ${esc(a.nama)}?')"><i class="bi bi-trash"></i></button>
+            </div>`).join('')}
+          </div>` : '<div class="small mb-3" style="color:var(--text-muted)">Belum ada peserta yang absen.</div>'}
+        ${dok.length ? `<div class="fw-semibold small mb-2" style="color:var(--text-muted)">Dokumentasi Foto</div>
+          <div class="d-flex flex-column gap-2">
+            ${dok.map(d => `<div class="d-flex align-items-center flex-wrap gap-2">
+              <span class="chip chip-teal">${esc(d.pokja || 'Pokja')}</span>
+              ${[d.foto1, d.foto2, d.foto3].filter(Boolean).map((f, i) => `
+                <button class="btn btn-soft btn-sm" onclick="lihatFotoAdmin('${esc(f)}')"><i class="bi bi-image"></i> Foto ${i + 1}</button>`).join('')}
+              <button class="btn btn-soft-danger btn-sm ms-auto" onclick="hapusDok('${esc(k.id)}','${esc(d.pokja || '')}')"><i class="bi bi-trash"></i> Hapus Dok.</button>
+            </div>`).join('')}
+          </div>` : ''}
+      </div>
+    </details>`;
+  }).join('');
+}
+
+function hapusData(sheet, id, pesan) {
+  konfirmasi('Hapus Data', pesan || 'Data yang dihapus tidak dapat dikembalikan.', () => {
+    aksi('hapus', { sheet, id }, 'Data berhasil dihapus');
+  });
+}
+
+function hapusDok(kegiatanId, pokja) {
+  konfirmasi('Hapus Dokumentasi', `Hapus 3 foto dokumentasi pokja ${pokja}?`, () => {
+    aksi('hapusDok', { kegiatanId, pokja }, 'Dokumentasi dihapus');
+  });
+}
+
+/* ===== ADMIN: DOKUMENTASI KEGIATAN (FOLDER & GALLERY) ===== */
+let activeDokKegId = null;
+const dokPreviewCache = {};
+
+function initDokView() {
+  if (!A) return;
+  const curP = $('dokFilterPokja').value;
+  $('dokFilterPokja').innerHTML = '<option value="">Semua Pokja</option>' +
+    A.pokja.map(p => `<option value="${esc(p.nama)}">${esc(p.nama)}</option>`).join('');
+  $('dokFilterPokja').value = A.pokja.some(p => p.nama === curP) ? curP : '';
+  if (activeDokKegId && A.kegiatan.some(k => k.id === activeDokKegId)) {
+    renderDokDetail(activeDokKegId, false);
+  } else {
+    activeDokKegId = null;
+    $('dokFolderHome').classList.remove('d-none');
+    $('dokFolderDetail').classList.add('d-none');
+    renderDokFolders();
+  }
+}
+
+function renderDokFolders() {
+  if (!A) return;
+  const q = ($('dokCari')?.value || '').toLowerCase().trim();
+  const fPok = $('dokFilterPokja')?.value || '';
+  const fStat = $('dokFilterStatus')?.value || 'semua';
+
+  const totalFolder = A.kegiatan.length;
+  const totalPokjaDok = A.dok.length;
+  const totalFoto = A.dok.reduce((s, d) => s + [d.foto1, d.foto2, d.foto3].filter(Boolean).length, 0);
+
+  if ($('dokKpi')) {
+    $('dokKpi').innerHTML = [
+      ['blue', 'bi-folder2-open', totalFolder, 'Folder Kegiatan'],
+      ['teal', 'bi-diagram-3-fill', totalPokjaDok, 'Set Dokumentasi Pokja'],
+      ['amber', 'bi-images', totalFoto, 'Total Foto Tersimpan']
+    ].map(([c, icon, val, lbl]) => `
+      <div class="col-4">
+        <div class="kpi-card">
+          <div class="kpi-icon ${c} d-none d-sm-grid"><i class="bi ${icon}"></i></div>
+          <div><div class="kpi-val">${val}</div><div class="kpi-lbl">${lbl}</div></div>
+        </div>
+      </div>`).join('');
+  }
+
+  const list = [...A.kegiatan]
+    .sort((a, b) => b.tanggal.localeCompare(a.tanggal))
+    .map(k => {
+      const dokAll = A.dok.filter(d => d.kegiatanId === k.id);
+      const dokShow = fPok ? dokAll.filter(d => d.pokja === fPok) : dokAll;
+      const jmlFoto = dokShow.reduce((s, d) => s + [d.foto1, d.foto2, d.foto3].filter(Boolean).length, 0);
+      return { k, dok: dokShow, dokAll, jmlFoto };
+    })
+    .filter(({ k, dok, jmlFoto }) => {
+      if (fStat === 'ada' && jmlFoto === 0) return false;
+      if (fStat === 'kosong' && jmlFoto > 0) return false;
+      if (fPok && dok.length === 0 && fStat !== 'kosong') return false;
+      if (q) {
+        const hay = [k.nama, k.tanggal, k.institusi, ...dok.map(d => d.pokja)].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+  if (!list.length) {
+    $('dokFolderGrid').innerHTML = `<div class="card-x empty-state" style="grid-column:1/-1">
+      <i class="bi bi-folder-x"></i>
+      <div class="fw-bold mb-1">Tidak ada folder dokumentasi yang cocok</div>
+      <div class="small">Ubah filter pencarian atau tunggu penginput mengunggah foto kegiatan.</div>
+    </div>`;
+    return;
+  }
+
+  $('dokFolderGrid').innerHTML = list.map(({ k, dok, jmlFoto }) => {
+    const pokList = [...new Set(dok.map(d => d.pokja || 'Pokja'))];
+    const hasFoto = jmlFoto > 0;
+    return `<button type="button" class="folder-card" onclick="bukaFolderDok('${esc(k.id)}')">
+      <div class="folder-card-top">
+        <div class="folder-ico ${hasFoto ? 'ada' : 'kosong'}">
+          <i class="bi ${hasFoto ? 'bi-folder-fill' : 'bi-folder2'}"></i>
+        </div>
+        <span class="chip ${hasFoto ? 'chip-teal' : 'chip-amber'}">${jmlFoto} Foto</span>
+      </div>
+      <div>
+        <div class="folder-title">${esc(k.nama)}</div>
+        <div class="folder-meta mt-1"><i class="bi bi-calendar3 me-1"></i>${esc(tglPanjang(k.tanggal))} · ${esc(k.waktu)}</div>
+      </div>
+      <div class="d-flex flex-wrap gap-1 mt-auto">
+        ${pokList.length
+          ? pokList.map(p => `<span class="chip chip-blue" style="font-size:11px;padding:3px 8px">${esc(p)}</span>`).join('')
+          : '<span class="small" style="color:var(--text-muted)">Belum ada foto dari pokja</span>'}
+      </div>
+    </button>`;
+  }).join('');
+}
+
+function bukaFolderDok(kegId) {
+  activeDokKegId = kegId;
+  $('dokFolderHome').classList.add('d-none');
+  $('dokFolderDetail').classList.remove('d-none');
+  renderDokDetail(kegId, false);
+}
+
+function tutupFolderDok() {
+  activeDokKegId = null;
+  $('dokFolderDetail').classList.add('d-none');
+  $('dokFolderHome').classList.remove('d-none');
+  renderDokFolders();
+}
+
+function muatUlangFolderDok() {
+  if (!activeDokKegId) return;
+  const dokList = A.dok.filter(d => d.kegiatanId === activeDokKegId);
+  dokList.forEach(d => [d.foto1, d.foto2, d.foto3].forEach(fid => { if (fid) delete dokPreviewCache[fid]; }));
+  renderDokDetail(activeDokKegId, true);
+}
+
+async function renderDokDetail(kegId, forceReload = false) {
+  const k = A.kegiatan.find(x => x.id === kegId);
+  if (!k) return tutupFolderDok();
+
+  const urut = p => {
+    const idx = A.pokja.findIndex(x => x.nama === p);
+    return idx < 0 ? 999 : idx;
+  };
+  const dokList = A.dok
+    .filter(d => d.kegiatanId === kegId)
+    .sort((a, b) => urut(a.pokja) - urut(b.pokja));
+  const totalFoto = dokList.reduce((s, d) => s + [d.foto1, d.foto2, d.foto3].filter(Boolean).length, 0);
+
+  $('dokDetailTitle').textContent = k.nama;
+  $('dokDetailSub').textContent = `${tglPanjang(k.tanggal)} · ${k.waktu} • ${dokList.length} Pokja • ${totalFoto} Foto`;
+
+  if (!dokList.length) {
+    $('dokDetailBody').innerHTML = `<div class="card-x empty-state">
+      <i class="bi bi-images"></i>
+      <div class="fw-bold mb-1">Folder ini masih kosong</div>
+      <div class="small">Belum ada pokja yang mengunggah foto dokumentasi untuk kegiatan ini.</div>
+    </div>`;
+    return;
+  }
+
+  $('dokDetailBody').innerHTML = dokList.map(d => {
+    const fotos = [d.foto1, d.foto2, d.foto3].filter(Boolean);
+    return `<div class="card-x">
+      <div class="card-head flex-wrap">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="chip chip-blue fs-6">${esc(d.pokja || 'Pokja')}</span>
+          <span class="chip chip-teal">${fotos.length} Foto</span>
+          <span class="small" style="color:var(--text-muted)"><i class="bi bi-clock me-1"></i>${esc(d.dikirim || '-')}</span>
+        </div>
+        <button class="btn btn-soft-danger btn-sm" onclick="hapusDok('${esc(k.id)}','${esc(d.pokja || '')}')">
+          <i class="bi bi-trash"></i> Hapus Set Foto
+        </button>
+      </div>
+      <div class="dok-gallery-grid">
+        ${fotos.map((fid, idx) => {
+          const cached = !forceReload && dokPreviewCache[fid];
+          return `<div class="dok-thumb-card" id="thumb-${esc(fid)}" onclick="bukaFotoDariFolder('${esc(fid)}')">
+            ${cached
+              ? `<img src="${cached}" alt="Foto ${idx + 1} ${esc(d.pokja)}"><div class="dok-thumb-overlay"><span>Foto ${idx + 1} · ${esc(d.pokja)}</span><i class="bi bi-arrows-fullscreen"></i></div>`
+              : `<div class="dok-thumb-loading"><div class="spinner-border spinner-border-sm text-primary"></div><span>Memuat Foto ${idx + 1}…</span></div>`}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Ambil preview batch hanya untuk foto yang belum ada di cache
+  const missingIds = [];
+  dokList.forEach(d => [d.foto1, d.foto2, d.foto3].forEach(fid => {
+    if (fid && (forceReload || !dokPreviewCache[fid])) missingIds.push(fid);
+  }));
+  if (!missingIds.length) return;
+
+  try {
+    const res = await panggil('getFolderFoto', token, missingIds);
+    Object.entries(res || {}).forEach(([fid, dataUrl]) => {
+      if (dataUrl) dokPreviewCache[fid] = dataUrl;
+      const el = $('thumb-' + fid);
+      if (!el) return;
+      if (dataUrl) {
+        el.innerHTML = `<img src="${dataUrl}" alt="Foto dokumentasi"><div class="dok-thumb-overlay"><span>Lihat Penuh</span><i class="bi bi-arrows-fullscreen"></i></div>`;
+      } else {
+        el.innerHTML = `<div class="dok-thumb-loading text-danger"><i class="bi bi-exclamation-circle fs-4"></i><span>Gagal dimuat</span></div>`;
+      }
+    });
+  } catch (e) {
+    // Error sudah ditampilkan oleh toast panggil()
+  }
+}
+
+async function bukaFotoDariFolder(fid) {
+  if (dokPreviewCache[fid]) {
+    tampilModalFoto(dokPreviewCache[fid]);
+  } else {
+    await lihatFotoAdmin(fid);
+  }
+}
+
+/* ===== ADMIN: POKJA & ANGGOTA ===== */
+async function tambahPokja() {
+  const nama = $('pNama').value.trim();
+  if (!nama) return toast('Masukkan nama pokja', 'warning');
+  await aksi('pokja', { nama }, 'Pokja baru ditambahkan');
+  $('pNama').value = '';
+}
+
+function bukaEditPokja(id, nama) {
+  $('epId').value = id;
+  $('epNama').value = nama;
+  bootstrap.Modal.getOrCreateInstance($('modalEditPokja')).show();
+}
+async function simpanEditPokja() {
+  await aksi('editPokja', { id: $('epId').value, nama: $('epNama').value }, 'Nama pokja diperbarui');
+  bootstrap.Modal.getOrCreateInstance($('modalEditPokja')).hide();
+}
+
+function bukaEditAnggota(id, nama, pokja) {
+  $('eaId').value = id;
+  $('eaNama').value = nama;
+  $('eaPokja').innerHTML = A.pokja.map(p => `<option value="${esc(p.nama)}">${esc(p.nama)}</option>`).join('');
+  $('eaPokja').value = pokja;
+  bootstrap.Modal.getOrCreateInstance($('modalEditAnggota')).show();
+}
+async function simpanEditAnggota() {
+  await aksi('editAnggota', { id: $('eaId').value, nama: $('eaNama').value, pokja: $('eaPokja').value }, 'Data anggota diperbarui');
+  bootstrap.Modal.getOrCreateInstance($('modalEditAnggota')).hide();
+}
+
+async function tambahAnggota(i) {
+  const txt = $('agt' + i).value;
+  if (!txt.trim()) return toast('Ketik minimal 1 nama anggota', 'warning');
+  await aksi('anggota', { pokja: A.pokja[i].nama, nama: txt }, 'Anggota ditambahkan');
+}
+
+function renderMasterAdmin() {
+  if (!A) return;
+  const q = ($('admCariAnggota').value || '').toLowerCase().trim();
+  $('master').innerHTML = A.pokja.map((p, i) => {
+    let agt = A.anggota.filter(a => a.pokja === p.nama);
+    if (q) {
+      const matchPokja = p.nama.toLowerCase().includes(q);
+      if (!matchPokja) agt = agt.filter(a => a.nama.toLowerCase().includes(q));
+      if (!matchPokja && !agt.length) return '';
+    }
+    return `<div class="col-12 col-lg-6">
+      <div class="card-x h-100">
+        <div class="card-head">
+          <div class="d-flex align-items-center gap-2">
+            <span class="chip chip-blue fs-6">${esc(p.nama)}</span>
+            <span class="small fw-semibold" style="color:var(--text-muted)">${agt.length} anggota</span>
+          </div>
+          <div class="d-flex gap-1">
+            <button class="btn btn-soft btn-sm" onclick="bukaEditPokja('${esc(p.id)}','${esc(p.nama)}')" title="Ubah nama"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-soft-danger btn-sm" onclick="hapusData('Pokja','${esc(p.id)}','Hapus pokja ${esc(p.nama)}?')" title="Hapus pokja"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+        <div class="mb-3" style="max-height:220px;overflow-y:auto">
+          ${agt.length ? agt.map(a => `<div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--border)!important">
+            <span class="small fw-medium">${esc(a.nama)}</span>
+            <div class="d-flex gap-1">
+              <button class="btn btn-soft btn-sm" style="min-height:28px;padding:2px 8px" onclick="bukaEditAnggota('${esc(a.id)}','${esc(a.nama)}','${esc(a.pokja)}')"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-soft-danger btn-sm" style="min-height:28px;padding:2px 8px" onclick="hapusData('Anggota','${esc(a.id)}','Hapus anggota ${esc(a.nama)}?')"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>`).join('') : '<div class="small" style="color:var(--text-muted)">Belum ada anggota.</div>'}
+        </div>
+        <textarea id="agt${i}" rows="2" class="form-control mb-2" placeholder="Tambah anggota baru (1 nama per baris)"></textarea>
+        <button class="btn btn-primary btn-sm" onclick="tambahAnggota(${i})"><i class="bi bi-person-plus"></i> Tambah Anggota</button>
+      </div>
+    </div>`;
+  }).join('') || '<div class="col-12"><div class="card-x empty-state"><i class="bi bi-people"></i><div>Tidak ada pokja/anggota cocok.</div></div></div>';
+}
+
+/* ===== ADMIN: REKAP HONOR ===== */
+const defaultTarifHonor = () => Number(A?.settings?.defaultTarif) || 50000;
+const tarifEfektif = k => {
+  const t = Number(k?.tarif);
+  return t > 0 ? t : defaultTarifHonor();
+};
+
+function hitungBagiRataUntukBlok(b) {
+  const jmlPeserta = Number(b.k.jumlah || 0);
+  const tarif = tarifEfektif(b.k);
+  const pagu = jmlPeserta * tarif;
+  if (!pagu || !b.rows.length) return {};
+
+  // Kelompokkan baris berdasarkan pokja (urutan tetap sesuai blok)
+  const grup = [];
+  b.rows.forEach(r => {
+    let g = grup.find(x => x.pokja === r.pokja);
+    if (!g) { g = { pokja: r.pokja, rows: [] }; grup.push(g); }
+    g.rows.push(r);
+  });
+
+  const hasil = {};
+  const nPokja = grup.length;
+  const jatahDasarPokja = Math.floor(pagu / nPokja);
+  let sisaPokja = pagu - (jatahDasarPokja * nPokja);
+
+  grup.forEach(g => {
+    let jatahPokja = jatahDasarPokja + (sisaPokja > 0 ? 1 : 0);
+    if (sisaPokja > 0) sisaPokja--;
+    const nOrg = g.rows.length;
+    const perOrg = Math.floor(jatahPokja / nOrg);
+    let sisaOrg = jatahPokja - (perOrg * nOrg);
+    g.rows.forEach((r, idx) => {
+      hasil[r.id] = perOrg + (idx === nOrg - 1 ? sisaOrg : 0);
+    });
+  });
+  return hasil;
+}
+
+function blokHonor() {
+  const pilih = $('hKeg').value;
+  const urut = a => {
+    const idx = A.pokja.findIndex(p => p.nama === a.pokja);
+    return idx < 0 ? 999 : idx;
+  };
+  return A.kegiatan
+    .filter(k => !pilih || k.id === pilih)
+    .sort((a, b) => a.tanggal.localeCompare(b.tanggal))
+    .map(k => {
+      const rowsRaw = A.absensi.filter(a => a.kegiatanId === k.id).sort((a, b) => urut(a) - urut(b));
+      // Beri nomor urut per pokja (mulai dari 1 untuk setiap pokja)
+      const counterPokja = {};
+      const rows = rowsRaw.map(r => {
+        const key = r.pokja || '-';
+        counterPokja[key] = (counterPokja[key] || 0) + 1;
+        return Object.assign({}, r, { noUrutPokja: counterPokja[key] });
+      });
+      return { k, rows };
+    })
+    .filter(b => b.rows.length)
+    .map((b, i) => {
+      const tarif = tarifEfektif(b.k);
+      const jml = Number(b.k.jumlah || 0);
+      const pagu = jml * tarif;
+      const judulKeg = b.k.institusi && b.k.institusi.trim() && b.k.institusi.trim().toLowerCase() !== (b.k.nama || '').trim().toLowerCase()
+        ? `${b.k.nama} (${b.k.institusi})`
+        : (b.k.nama || b.k.institusi || '-');
+      return Object.assign(b, {
+        no: i + 1,
+        tarif,
+        pagu,
+        span: b.rows.map((r, j) => j && b.rows[j - 1].pokja === r.pokja ? 0 : b.rows.filter(x => x.pokja === r.pokja).length),
+        teks: [
+          tglPanjang(b.k.tanggal),
+          judulKeg,
+          `${jml} orang X ${tarif.toLocaleString('id-ID')}`,
+          '= ' + pagu.toLocaleString('id-ID')
+        ]
+      });
+    });
+}
+const totalHonor = list => list.reduce((s, b) => s + b.rows.reduce((t, r) => t + Number(r.honor || 0), 0), 0);
+
+function bagiRataHonor(tampilkanNotif = false, hanyaKegId = null) {
+  const list = blokHonor();
+  let updated = 0;
+  list.forEach(b => {
+    if (hanyaKegId && b.k.id !== hanyaKegId) return;
+    if (!b.pagu) return;
+    const pembagian = hitungBagiRataUntukBlok(b);
+    Object.entries(pembagian).forEach(([absId, nilai]) => {
+      const row = A.absensi.find(a => a.id === absId);
+      if (row) { row.honor = String(nilai); updated++; }
+    });
+  });
+  if (tampilkanNotif) {
+    if (!updated) return toast('Isi "Jumlah Orang" peserta kegiatan terlebih dahulu agar honor dapat dibagi rata.', 'warning');
+    tampilHonor();
+    toast(`Honor dibagi rata otomatis untuk ${updated} pemateri.`, 'success');
+  }
+}
+
+function isiHonor() {
+  if (!A) return;
+  const lama = $('hKeg').value;
+  $('hKeg').innerHTML = '<option value="">Semua kegiatan</option>' +
+    A.kegiatan.map(k => `<option value="${esc(k.id)}">${esc(k.tanggal)} · ${esc(k.nama)}</option>`).join('');
+  $('hKeg').value = A.kegiatan.some(k => k.id === lama) ? lama : '';
+  // Otomatis isi honor jika semua baris masih kosong namun pagu sudah ada
+  blokHonor().forEach(b => {
+    const semuaKosong = b.rows.every(r => !Number(r.honor));
+    if (semuaKosong && b.pagu > 0) {
+      const pembagian = hitungBagiRataUntukBlok(b);
+      Object.entries(pembagian).forEach(([absId, nilai]) => {
+        const row = A.absensi.find(a => a.id === absId);
+        if (row) row.honor = String(nilai);
+      });
+    }
+  });
+  tampilHonor();
+}
+
+function tampilHonor() {
+  const list = blokHonor();
+  const namaKegUtama = list.length === 1 ? (list[0].k.institusi || list[0].k.nama || '') : '';
+  const defT1 = (A.settings?.honorTitle1 || 'RINCIAN HONOR PEMATERI ORIENTASI PESERTA DIDIK');
+  const defSub = (A.settings?.appSubtitle || 'RSUD DRS. H. AMRI TAMBUNAN').toUpperCase();
+  $('judul1').value = `${defT1} ${namaKegUtama ? namaKegUtama.toUpperCase() : ''}`.trim();
+  $('judul2').value = `${defSub} TAHUN ${list.length ? list[0].k.tanggal.slice(0, 4) : new Date().getFullYear()}`;
+
+  $('hBlok').innerHTML = list.map(b => `
+    <div class="p-3 rounded-3 mb-2" style="background:var(--surface-soft);border:1px solid var(--border)">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+        <div class="fw-bold small">${b.no}. ${esc(b.k.nama)} <span style="color:var(--text-muted)">(${esc(tglPanjang(b.k.tanggal))})</span></div>
+        <span class="chip chip-blue">Pagu: ${rp(b.pagu)}</span>
+      </div>
+      <div class="row g-2">
+        <div class="col-12 col-sm-6">
+          <label class="form-label-x">Institusi / Keterangan Tambahan (Opsional)</label>
+          <input type="text" class="form-control" placeholder="Otomatis pakai nama kegiatan" value="${esc(b.k.institusi || '')}" onchange="ubahKeg('${esc(b.k.id)}','institusi',this.value)">
+        </div>
+        <div class="col-5 col-sm-2">
+          <label class="form-label-x">Jumlah Peserta</label>
+          <input type="number" min="0" class="form-control" placeholder="0" value="${esc(b.k.jumlah || '')}" onchange="ubahKeg('${esc(b.k.id)}','jumlah',this.value,true)">
+        </div>
+        <div class="col-7 col-sm-4">
+          <label class="form-label-x">Tarif / Peserta (Default ${rp(defaultTarifHonor())})</label>
+          <input type="number" min="0" class="form-control" placeholder="${defaultTarifHonor()}" value="${esc(b.k.tarif || '')}" onchange="ubahKeg('${esc(b.k.id)}','tarif',this.value,true)">
+        </div>
+      </div>
+    </div>`).join('');
+
+  const grandTotal = totalHonor(list);
+  $('hTabel').innerHTML = !list.length
+    ? '<div class="empty-state"><i class="bi bi-receipt"></i><div>Belum ada pemateri yang absen.</div></div>'
+    : `<table class="table table-bordered align-middle table-rekap mb-0">
+        <thead><tr><th style="width:48px">NO</th><th style="min-width:210px">INSTITUSI PENDIDIKAN</th><th style="width:92px">POKJA</th><th style="min-width:240px">PEMATERI</th><th style="width:165px">HONOR (Rp)</th></tr></thead>
+        <tbody>${list.map(b => b.rows.map((r, j) => `<tr>
+          ${j ? '' : `<td rowspan="${b.rows.length}" class="text-center fw-bold" style="vertical-align:top">${b.no}</td><td rowspan="${b.rows.length}" style="vertical-align:top">${b.teks.map((t, ti) => ti === 1 ? `<span class="inst-nama">${esc(t)}</span>` : `<div>${esc(t)}</div>`).join('')}</td>`}
+          ${b.span[j] ? `<td rowspan="${b.span[j]}" class="text-center fw-bold">${esc(r.pokja)}</td>` : ''}
+          <td><span class="pemateri-no">${r.noUrutPokja}.</span>${esc(r.nama)}</td>
+          <td><div class="honor-input-wrap"><span class="honor-prefix">Rp</span><input type="text" inputmode="numeric" aria-label="Honor ${esc(r.nama)}" placeholder="0" value="${esc(fmtRibuan(r.honor))}" oninput="ubahHonor('${esc(r.id)}',this)"></div></td>
+        </tr>`).join('')).join('')}</tbody>
+        <tfoot><tr><td colspan="4" class="text-center">TOTAL</td><td class="text-end" id="hFootTotal">${rp(grandTotal)}</td></tr></tfoot>
+      </table>`;
+  hitungHonor();
+}
+
+function hitungHonor() {
+  const list = blokHonor(), total = totalHonor(list);
+  const pagu = list.reduce((s, b) => s + b.pagu, 0);
+  if ($('hFootTotal')) $('hFootTotal').textContent = rp(total);
+  $('hTotal').innerHTML = `<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div><span class="small fw-semibold" style="color:var(--text-muted)">Total Honor:</span> <strong class="fs-5 ms-1">${rp(total)}</strong></div>
+    ${pagu ? `<div class="small">Pagu (Peserta × Tarif): <strong>${rp(pagu)}</strong> ${pagu !== total ? `<span class="chip chip-rose ms-2">Selisih ${rp(Math.abs(pagu - total))}</span>` : '<span class="chip chip-teal ms-2">Sesuai</span>'}</div>` : ''}
+  </div>`;
+}
+
+function ubahHonor(id, el) {
+  const raw = String(el.value ?? '').replace(/\D/g, '');
+  el.value = raw ? Number(raw).toLocaleString('id-ID') : '';
+  const row = A.absensi.find(a => a.id === id);
+  if (row) row.honor = raw;
+  hitungHonor();
+}
+
+function ubahKeg(id, f, v, hitungUlang = false) {
+  const row = A.kegiatan.find(k => k.id === id);
+  if (row) row[f] = v;
+  if (hitungUlang) bagiRataHonor(false, id);
+  tampilHonor();
+}
+
+async function simpanHonor() {
+  await aksi('honor', {
+    kegiatan: A.kegiatan.map(k => ({ id: k.id, institusi: k.institusi, jumlah: k.jumlah, tarif: k.tarif })),
+    honor: Object.fromEntries(A.absensi.map(a => [a.id, a.honor]))
+  }, 'Data honor berhasil disimpan');
+}
+
+/* ===== ADMIN: PENGATURAN LENGKAP ===== */
+function isiPengaturan() {
+  if (!A || !A.settings) return;
+  $('sNama').value = A.settings.appName || '';
+  $('sSub').value = A.settings.appSubtitle || '';
+  $('sHonorTitle').value = A.settings.honorTitle1 || '';
+  $('sDefaultTarif').value = A.settings.defaultTarif || 50000;
+  $('linkSheet').href = A.settings.ssUrl || '#';
+  $('linkFolder').href = A.settings.folderUrl || '#';
+  $('infoTz').textContent = A.settings.tz || 'Asia/Jakarta';
+  $('infoDbStat').textContent = `${A.pokja.length} Pokja · ${A.anggota.length} Anggota · ${A.kegiatan.length} Kegiatan · ${A.absensi.length} Absensi · ${A.dok.length} Dokumentasi`;
+}
+
+async function simpanPengaturan() {
+  const s1 = $('sSandi').value, s2 = $('sSandi2').value;
+  if (s1 && s1.length < 8) return toast('Sandi baru minimal 8 karakter', 'warning');
+  if (s1 && s1 !== s2) return toast('Konfirmasi sandi baru tidak cocok', 'warning');
+  await aksi('pengaturan', {
+    appName: $('sNama').value,
+    appSubtitle: $('sSub').value,
+    honorTitle1: $('sHonorTitle').value,
+    defaultTarif: $('sDefaultTarif').value,
+    sandi: s1
+  }, 'Pengaturan berhasil disimpan');
+  $('sSandi').value = '';
+  $('sSandi2').value = '';
+}
+
+/* ===== EXPORT CSV / EXCEL / PDF ===== */
+function simpanFile(data, tipe, nama) {
+  const l = document.createElement('a');
+  l.href = URL.createObjectURL(new Blob([data], { type: tipe }));
+  l.download = nama;
+  l.click();
+}
+
+function unduhCsv() {
+  if (!A) return;
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const baris = [['Tanggal', 'Waktu', 'Kegiatan', 'Institusi', 'Pokja', 'Nama', 'Honor', 'Dikirim']].concat(
+    A.absensi.map(a => {
+      const k = A.kegiatan.find(x => x.id === a.kegiatanId) || {};
+      return [k.tanggal, k.waktu, k.nama, k.institusi, a.pokja, a.nama, a.honor, a.dikirim];
+    })
+  );
+  simpanFile('\ufeff' + baris.map(r => r.map(q).join(',')).join('\n'), 'text/csv;charset=utf-8', 'rekap-absensi-sipokja.csv');
+  toast('CSV berhasil diunduh', 'success');
+}
+
+async function eksporExcel() {
+  const list = blokHonor();
+  if (!list.length) return toast('Belum ada data honor untuk diekspor', 'warning');
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet('Honor', { pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+  ws.columns = [6, 34, 14, 44, 18].map(width => ({ width }));
+  [1, 2].forEach(i => {
+    ws.mergeCells(`A${i}:E${i}`);
+    Object.assign(ws.getCell(`A${i}`), { value: $('judul' + i).value, font: { bold: true, size: 13 }, alignment: { horizontal: 'center' } });
+  });
+  const garis = { style: 'thin' };
+  const gaya = (baris, warna) => {
+    for (let c = 1; c <= 5; c++) {
+      const x = ws.getCell(baris, c);
+      x.border = { top: garis, left: garis, bottom: garis, right: garis };
+      x.alignment = { vertical: c === 2 ? 'top' : 'middle', horizontal: warna || c === 1 || c === 3 ? 'center' : 'left', wrapText: true };
+      if (warna) { x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: warna } }; x.font = { bold: true }; }
+    }
+  };
+  ws.getRow(4).values = ['NO', 'INSTITUSI PENDIDIKAN', 'POKJA', 'PEMATERI', 'HONOR'];
+  gaya(4, 'FFFFC000');
+  let n = 5;
+  list.forEach(b => {
+    const awal = n, akhir = awal + Math.max(b.rows.length, 4) - 1;
+    for (; n <= akhir; n++) gaya(n);
+    b.rows.forEach((r, j) => {
+      ws.getCell(awal + j, 4).value = `${r.noUrutPokja}. ${r.nama}`;
+      ws.getCell(awal + j, 5).value = Number(r.honor || 0);
+      if (b.span[j]) {
+        ws.getCell(awal + j, 3).value = r.pokja;
+        if (b.span[j] > 1) ws.mergeCells(awal + j, 3, awal + j + b.span[j] - 1, 3);
+      }
+    });
+    for (let i = awal; i <= akhir; i++) ws.getCell(i, 5).numFmt = '"Rp "#,##0';
+    ws.mergeCells(awal, 1, akhir, 1);
+    ws.mergeCells(awal, 2, akhir, 2);
+    ws.getCell(awal, 1).value = b.no;
+    ws.getCell(awal, 2).value = b.teks.join('\n');
+  });
+  gaya(n, 'FFFFFF00');
+  ws.mergeCells(n, 1, n, 4);
+  ws.getCell(n, 1).value = 'TOTAL';
+  Object.assign(ws.getCell(n, 5), { value: { formula: `SUM(E5:E${n - 1})`, result: totalHonor(list) }, numFmt: '"Rp "#,##0' });
+  simpanFile(await wb.xlsx.writeBuffer(), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'rekap-honor.xlsx');
+  toast('File Excel berhasil diunduh', 'success');
+}
+
+function eksporPdf() {
+  const list = blokHonor();
+  if (!list.length) return toast('Belum ada data honor untuk diekspor', 'warning');
+  const doc = new jspdf.jsPDF({ orientation: 'landscape' });
+  const tengah = doc.internal.pageSize.getWidth() / 2;
+  doc.setFont('helvetica', 'bold').setFontSize(13);
+  doc.text($('judul1').value, tengah, 14, { align: 'center' });
+  doc.text($('judul2').value, tengah, 21, { align: 'center' });
+  const body = list.flatMap(b => b.rows.map((r, j) => [
+    ...(j ? [] : [{ content: b.no, rowSpan: b.rows.length }, { content: b.teks.join('\n'), rowSpan: b.rows.length, styles: { valign: 'top' } }]),
+    ...(b.span[j] ? [{ content: r.pokja, rowSpan: b.span[j], styles: { halign: 'center' } }] : []),
+    `${r.noUrutPokja}. ${r.nama}`,
+    { content: rp(r.honor), styles: { halign: 'right' } }
+  ]));
+  doc.autoTable({
+    startY: 27, theme: 'grid',
+    head: [['NO', 'INSTITUSI PENDIDIKAN', 'POKJA', 'PEMATERI', 'HONOR']],
+    body,
+    foot: [[{ content: 'TOTAL', colSpan: 4 }, rp(totalHonor(list))]],
+    showFoot: 'lastPage', rowPageBreak: 'avoid',
+    styles: { textColor: 0, lineColor: 0, lineWidth: 0.2, valign: 'middle' },
+    headStyles: { fillColor: [255, 192, 0], halign: 'center' },
+    footStyles: { fillColor: [255, 255, 0], textColor: 0, halign: 'center' },
+    columnStyles: { 0: { cellWidth: 12, halign: 'center' }, 1: { cellWidth: 65 }, 2: { cellWidth: 25 }, 4: { cellWidth: 38 } }
+  });
+  doc.save('rekap-honor.pdf');
+  toast('File PDF berhasil diunduh', 'success');
+}
+
+/* ===== INIT ===== */
+(function init() {
+  let temaAwal = 'light';
+  try {
+    temaAwal = localStorage.getItem('tema') || 'light';
+    if (localStorage.getItem('sidebarMini') === '1' && window.innerWidth >= 992) {
+      document.body.classList.add('sidebar-mini');
+    }
+  } catch (e) {}
+  applyTema(temaAwal);
+  $('tgl').value = hariIni();
+  updateAdminUI(false);
+  muatAwal();
+})();
+
+/* Tampilkan data tersimpan dulu, lalu perbarui diam-diam */
+function muatAwal() {
+  let lama = null;
+  try { lama = JSON.parse(localStorage.getItem('publik')); } catch (e) {}
+  if (!lama) return muatPublik();
+  D = lama;
+  tampilPublik();
+  setProgress(true);
+  google.script.run
+    .withSuccessHandler(baru => {
+      setProgress(false);
+      if (D !== lama) return; // sudah ada data yang lebih baru
+      const cek = [...document.querySelectorAll('.cekNama:checked:not(:disabled)')].map(x => x.value);
+      D = baru;
+      tampilPublik();
+      document.querySelectorAll('.cekNama:not(:disabled)').forEach(x => { if (cek.includes(x.value)) x.checked = true; });
+      updateSummaryBar();
+      if (currentView === 'riwayat') renderRiwayat();
+    })
+    .withFailureHandler(() => { setProgress(false); toast('Gagal memperbarui, menampilkan data tersimpan', 'warning'); })
+    .getPublik();
+}
+</script>
+</body>
+</html>
